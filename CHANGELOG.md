@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.5](https://github.com/compliance-framework/plugin-gitlab-repositories/compare/v0.1.4...v0.1.5) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** bump agent to v0.10.0 ([#60](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/60)) ([364920c](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/364920cca8272c3b9dc582913bfb92af480d0e52))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.57.0 ([#49](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/49)) ([9fcc828](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/9fcc828a8fc21f11fce97793b40a8887894189b8))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.59.0 ([#51](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/51)) ([9efede5](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/9efede515e20a1172107ed81b5c146427b605079))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.61.0 ([#54](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/54)) ([45b0196](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/45b0196e9c25af531c17f57882c0db8f063b6812))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.62.0 ([#55](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/55)) ([092be29](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/092be29aff1641693504b5e8497f708802c76fdd))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.63.0 ([#56](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/56)) ([ba5e99b](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/ba5e99b93834833ce3d0c0139c61710f76b9b43c))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.64.0 ([#57](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/57)) ([98089da](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/98089da6cc4a8f50bbb9429b514ca1c4198c38f7))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.64.1 ([#58](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/58)) ([0144bd2](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/0144bd27cb1e26404cf7f2169ea340b97c73bbba))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 ([#59](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/59)) ([194679b](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/194679b4192a8d1c4753abd1afa80f9cb9e12e9c))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.69.0 ([#61](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/61)) ([03b94f6](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/03b94f684f63fcae5df87e1667ee163a22ee614b))
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.70.0 ([#62](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/62)) ([5e52666](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/5e52666cb0cef3f74ae830f9ec8231ad871bdb7b))
+* **deps:** update security fixes (gomod) [security] ([#53](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/53)) ([0ac74b4](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/0ac74b423ae6fa5c782156dc0e64e4463c688fc9))
+
 ## [0.1.4](https://github.com/compliance-framework/plugin-gitlab-repositories/compare/v0.1.3...v0.1.4) (2026-12-02)
 
 
