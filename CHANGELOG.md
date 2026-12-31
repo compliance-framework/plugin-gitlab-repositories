@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6](https://github.com/compliance-framework/plugin-gitlab-repositories/compare/v0.1.5...v0.1.6) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.72.0 ([#65](https://github.com/compliance-framework/plugin-gitlab-repositories/issues/65)) ([5dd5f28](https://github.com/compliance-framework/plugin-gitlab-repositories/commit/5dd5f28875f0e1516dc40ba85cf8f812d3a5f9f9))
+
 ## [0.1.5](https://github.com/compliance-framework/plugin-gitlab-repositories/compare/v0.1.4...v0.1.5) (2026-12-31)
 
 
