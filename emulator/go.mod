@@ -6,7 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/compliance-framework/ccf-plugin-harness v0.4.0
-	gitlab.com/gitlab-org/api/client-go/v3 v3.71.0
+	gitlab.com/gitlab-org/api/client-go/v3 v3.72.0
 	golang.org/x/oauth2 v0.38.0
 )
 
