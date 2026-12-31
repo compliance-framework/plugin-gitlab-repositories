@@ -1,0 +1,85 @@
+# What the vendor documents and its specifications leave out. harness init emulator proposed this from the
+# plan and the specification: check every line against the vendor's documentation.
+apiVersion: harness.ccf.dev/v1alpha1
+kind: HarnessConfig
+
+# Which specification answers for which address.
+routes:
+  - { spec: "rest", hosts: ["gitlab.com"], prefix: "/" }
+
+# The form of an error: a schema of the specification, and a body for it. Its texts can hold {{.Message}}, {{.DocsURL}}
+# and {{.Status}}, in lists and objects too.
+# Each specification has its own. none: true says that the vendor gives its errors no form, and then nothing
+# judges their bodies.
+errorEnvelopes:
+  "rest": { none: true }
+
+# The scope lists the fault rate-limit. These are the usual names; the vendor may have others.
+rateLimit:
+  headers: { limit: X-RateLimit-Limit, remaining: X-RateLimit-Remaining, reset: X-RateLimit-Reset }
+  status: 429
+
+# How a client gets a token for its id and its secret. tokenUrl is a proposal: the specification has
+# it for the flow authorizationCode. Check it against the vendor's documentation.
+# clientAuth: [body] or [header] when the vendor takes them in one of the two only, bodies: [json] for a vendor that
+# does not take a form, and scopes: [...] or audience when it wants one.
+oauth2: { tokenUrl: "https://gitlab.com/oauth/token", expiresIn: 3600 }
+
+# Headers that every answer has, and query parameters that only the prose documents: { op: ..., name: ... }.
+requiredResponseHeaders: []
+undeclaredParams: []
+
+# Answers that GitLab's file has wrong or without a body, as its documentation has them. Two fields of single objects are wrong
+# there too, and the emulator leaves them out: access_level of a member, a text that GitLab sends as a number, and
+# protected_branches of an approval rule, one branch where GitLab sends a list.
+answers:
+  - op: getApiV4ProjectsIdRepositoryFilesFilePath
+    status: 200
+    name: RepositoryFile
+    docs: "https://docs.gitlab.com/api/repository_files/"
+    schema:
+      type: object
+      required: [file_name, file_path, size, encoding, content, content_sha256, ref, blob_id, commit_id, last_commit_id]
+      properties:
+        file_name: { type: string }
+        file_path: { type: string }
+        size: { type: integer }
+        encoding: { type: string, enum: [base64] }
+        content: { type: string }
+        content_sha256: { type: string }
+        ref: { type: string }
+        blob_id: { type: string }
+        commit_id: { type: string }
+        last_commit_id: { type: string }
+        execute_filemode: { type: boolean }
+  - op: getApiV4ProjectsIdApprovalRules
+    status: 200
+    name: ProjectApprovalRules
+    docs: "https://docs.gitlab.com/api/merge_request_approvals/"
+    instead: "has one rule, and GitLab sends a list of them"
+    schema: { type: array, items: { $ref: "#/components/schemas/APIEntitiesProjectApprovalRule" } }
+
+# What the emulator stores: a name, the schema of its objects, and the fields that tell two apart, such as
+# { name: organization, schema: "#/components/schemas/organization-full", key: [login] }
+# parent: organization says that an object belongs to one, and its key is then ORGANIZATION-KEY/ITS-OWN, in cases.yaml too.
+# own: [plan] lists fields that the schema does not have and a handler needs: no answer may hold them.
+resources:
+  - { name: group, schema: "#/components/schemas/APIEntitiesGroupDetail", key: [full_path] }
+  - { name: member, schema: "#/components/schemas/APIEntitiesMember", key: [username], parent: group }
+  # An object of a project has the project's key before its own, such as example-group/app/main.
+  - { name: project, schema: "#/components/schemas/APIEntitiesProject", key: [path], parent: group }
+  - { name: protected_branch, schema: "#/components/schemas/APIEntitiesProtectedBranch", key: [name], parent: project }
+  - { name: approval_settings, schema: "#/components/schemas/APIEntitiesApprovalSettings", key: [of], parent: project, own: [of] }
+  - { name: approval_rule, schema: "#/components/schemas/APIEntitiesProjectApprovalRule", key: [name], parent: project }
+  - { name: pipeline, schema: "#/components/schemas/APIEntitiesCiPipelineBasic", key: [sha], parent: project }
+  - { name: merge_request, schema: "#/components/schemas/APIEntitiesMergeRequestBasic", key: [source_branch], parent: project }
+  - { name: approval_state, schema: "#/components/schemas/APIEntitiesMergeRequestApprovalState", key: [of], parent: merge_request, own: [of] }
+  - { name: release, schema: "#/components/schemas/APIEntitiesRelease", key: [tag_name], parent: project }
+  - { name: file, schema: "#/components/schemas/RepositoryFile", key: [file_name], parent: project }
+  - { name: environment, schema: "#/components/schemas/APIEntitiesEnvironment", key: [name], parent: project }
+  - { name: push_rule, schema: "#/components/schemas/APIEntitiesProjectPushRule", key: [of], parent: project, own: [of] }
+
+# What leads to the next page of a list, by operation, where the name of its parameter does not tell what it holds:
+# page (the number of the page), offset (how many items come before it), cursor (a text that the page before gave) or
+# lastId (the id of the last item before it), and size, such as { orgs/list: { lastId: since, size: per_page } }
+pages: {}

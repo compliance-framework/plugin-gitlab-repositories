@@ -1,0 +1,5 @@
+# make emulator-run writes these: credentials that are good for this emulator only, and private keys.
+/creds.json
+/app-key.pem
+/service-account.json
+/client-key.pem

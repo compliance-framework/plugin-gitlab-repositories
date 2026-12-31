@@ -294,146 +294,45 @@ func (l *GitLabReposPlugin) Init(req *proto.InitRequest, apiHelper runner.ApiHel
 	return runner.InitWithSubjectsAndRisksFromPolicies(ctx, l.Logger, req, apiHelper, subjectTemplates)
 }
 
+// Eval evaluates the policies for each project of the group. Data that could not be read is named in the input's
+// unreadable, so that the policies can skip it, and in the error that Eval ends with. The other projects are still evaluated.
 func (l *GitLabReposPlugin) Eval(req *proto.EvalRequest, apiHelper runner.ApiHelper) (*proto.EvalResponse, error) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
+	var failures error
 	groupMembers, err := l.GatherGroupMembers(ctx)
 	if err != nil {
-		l.Logger.Error("Error gathering group members", "error", err)
-		return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
+		l.Logger.Error("Error gathering group members", "group", l.config.Group, "error", err)
+		failures = errors.Join(failures, fmt.Errorf("group %s: group_members: %w", l.config.Group, err))
 	}
+	membersUnreadable := err != nil
 
 	projectChan, errChan := l.FetchProjects(ctx)
-	done := false
-
-	for !done {
+	for projectChan != nil || errChan != nil {
 		select {
 		case err, ok := <-errChan:
 			if !ok {
-				done = true
+				errChan = nil
 				continue
 			}
 			l.Logger.Error("Error fetching projects", "error", err)
-			return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
+			failures = errors.Join(failures, fmt.Errorf("group %s: projects: %w", l.config.Group, err))
 
 		case project, ok := <-projectChan:
 			if !ok {
-				done = true
+				projectChan = nil
 				continue
 			}
 
-			l.Logger.Debug("Processing project", "project", project.PathWithNamespace, "default_branch", project.DefaultBranch, "visibility", project.Visibility)
-
-			protectedBranches, err := l.GatherProtectedBranches(ctx, project)
+			data, err := l.collectProject(ctx, project)
 			if err != nil {
-				l.Logger.Error("Error gathering protected branches", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
+				l.Logger.Error("Some data of the project could not be read", "project", project.PathWithNamespace, "error", err)
+				failures = errors.Join(failures, err)
 			}
-			l.Logger.Debug("Gathered protected branches", "project", project.PathWithNamespace, "count", len(protectedBranches))
-
-			approvalConfig, approvalRules, err := l.GatherApprovalConfig(ctx, project)
-			if err != nil {
-				l.Logger.Error("Error gathering approval config", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
-			}
-			if approvalConfig != nil {
-				l.Logger.Debug("Gathered approval config", "project", project.PathWithNamespace,
-					"approvals_before_merge", approvalConfig.ApprovalsBeforeMerge,
-					"reset_on_push", approvalConfig.ResetApprovalsOnPush,
-					"author_approval", approvalConfig.MergeRequestsAuthorApproval,
-					"committer_approval_disabled", approvalConfig.MergeRequestsDisableCommittersApproval,
-					"rules_count", len(approvalRules),
-				)
-			} else {
-				l.Logger.Debug("Approval config not available", "project", project.PathWithNamespace)
-			}
-
-			pipelineRuns, err := l.GatherPipelineRuns(ctx, project)
-			if err != nil {
-				l.Logger.Error("Error gathering pipeline runs", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
-			}
-			l.Logger.Debug("Gathered pipeline runs", "project", project.PathWithNamespace, "count", len(pipelineRuns), "lookback_days", l.config.pipelineLookbackDays)
-
-			lastPipeline, err := l.FetchLastPipelineRun(ctx, project)
-			if err != nil {
-				l.Logger.Error("Error fetching last pipeline run", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
-			}
-			if lastPipeline != nil {
-				l.Logger.Debug("Fetched last pipeline run", "project", project.PathWithNamespace,
-					"pipeline_id", lastPipeline.ID,
-					"status", lastPipeline.Status,
-					"ref", lastPipeline.Ref,
-					"updated_at", lastPipeline.UpdatedAt,
-				)
-			} else {
-				l.Logger.Debug("No pipeline runs found", "project", project.PathWithNamespace)
-			}
-
-			openMRs, err := l.GatherOpenMergeRequests(ctx, project)
-			if err != nil {
-				l.Logger.Error("Error gathering merge requests", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
-			}
-			l.Logger.Debug("Gathered open merge requests", "project", project.PathWithNamespace, "count", len(openMRs))
-
-			lastRelease, err := l.FetchLatestRelease(ctx, project)
-			if err != nil {
-				l.Logger.Error("Error fetching latest release", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
-			}
-			if lastRelease != nil {
-				l.Logger.Debug("Fetched latest release", "project", project.PathWithNamespace, "tag", lastRelease.TagName, "released_at", lastRelease.ReleasedAt)
-			} else {
-				l.Logger.Debug("No releases found", "project", project.PathWithNamespace)
-			}
-
-			codeOwners, err := l.FetchCodeOwners(ctx, project)
-			if err != nil {
-				l.Logger.Error("Error fetching CODEOWNERS", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
-			}
-			l.Logger.Debug("Fetched CODEOWNERS", "project", project.PathWithNamespace, "present", codeOwners != "")
-
-			environments, err := l.GatherEnvironments(ctx, project)
-			if err != nil {
-				l.Logger.Error("Error gathering environments", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
-			}
-			l.Logger.Debug("Gathered environments", "project", project.PathWithNamespace, "count", len(environments))
-
-			pushRules, err := l.GatherPushRules(ctx, project)
-			if err != nil {
-				// Push rules require GitLab Premium/Ultimate; treat as non-fatal
-				l.Logger.Trace("Push rules not available (may require Premium tier)", "project", project.PathWithNamespace, "error", err)
-			}
-			if pushRules != nil {
-				l.Logger.Debug("Gathered push rules", "project", project.PathWithNamespace,
-					"prevent_secrets", pushRules.PreventSecrets,
-					"reject_unsigned_commits", pushRules.RejectUnsignedCommits,
-					"member_check", pushRules.MemberCheck,
-					"commit_message_regex", pushRules.CommitMessageRegex != "",
-				)
-			} else {
-				l.Logger.Debug("Push rules not available", "project", project.PathWithNamespace)
-			}
-
-			data := &SaturatedProject{
-				Settings:          project,
-				ProtectedBranches: protectedBranches,
-				ApprovalConfig:    approvalConfig,
-				ApprovalRules:     approvalRules,
-				LastPipelineRun:   lastPipeline,
-				PipelineRuns:      pipelineRuns,
-				OpenMergeRequests: openMRs,
-				LastRelease:       lastRelease,
-				CodeOwners:        codeOwners,
-				GroupMembers:      groupMembers,
-				Environments:      environments,
-				PushRules:         pushRules,
-				HasCIConfig:       hasCIConfig(project, lastPipeline),
+			data.GroupMembers = groupMembers
+			if membersUnreadable {
+				data.Unreadable = append(data.Unreadable, "group_members")
 			}
 
 			// Dump the full policy input before evaluation so operators can inspect the
@@ -449,16 +348,19 @@ func (l *GitLabReposPlugin) Eval(req *proto.EvalRequest, apiHelper runner.ApiHel
 			evidences, err := l.EvaluatePolicies(ctx, data, req)
 			if err != nil {
 				l.Logger.Error("Error evaluating policies", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
+				failures = errors.Join(failures, fmt.Errorf("project %s: policies: %w", project.PathWithNamespace, err))
 			}
 
 			if err := apiHelper.CreateEvidence(ctx, evidences); err != nil {
 				l.Logger.Error("Error creating evidence", "project", project.PathWithNamespace, "error", err)
-				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
+				return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, errors.Join(failures, err)
 			}
 		}
 	}
 
+	if failures != nil {
+		return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, failures
+	}
 	return &proto.EvalResponse{Status: proto.ExecutionStatus_SUCCESS}, nil
 }
 
@@ -476,7 +378,7 @@ func (l *GitLabReposPlugin) FetchProjects(ctx context.Context) (chan *gitlab.Pro
 
 		opts := &gitlab.ListGroupProjectsOptions{
 			ListOptions: gitlab.ListOptions{PerPage: 100, Page: 1},
-			Archived:    gitlab.Ptr(false),
+			Archived:    new(false),
 		}
 
 		for {
@@ -529,10 +431,6 @@ func (l *GitLabReposPlugin) GatherProtectedBranches(ctx context.Context, project
 	for {
 		branches, resp, err := l.client.ProtectedBranches.ListProtectedBranches(project.ID, opts, gitlab.WithContext(ctx))
 		if err != nil {
-			if isPermissionError(err) {
-				l.Logger.Trace("No permission to fetch protected branches", "project", project.PathWithNamespace)
-				return nil, nil
-			}
 			return nil, err
 		}
 		all = append(all, branches...)
@@ -544,27 +442,33 @@ func (l *GitLabReposPlugin) GatherProtectedBranches(ctx context.Context, project
 	return all, nil
 }
 
-// GatherApprovalConfig fetches the project-level MR approval configuration and named approval rules.
-func (l *GitLabReposPlugin) GatherApprovalConfig(ctx context.Context, project *gitlab.Project) (*gitlab.ProjectApprovals, []*gitlab.ProjectApprovalRule, error) {
+// GatherApprovalConfig fetches the project-level MR approval configuration, or nil on an instance that has none.
+func (l *GitLabReposPlugin) GatherApprovalConfig(ctx context.Context, project *gitlab.Project) (*gitlab.ProjectApprovals, error) {
 	approvals, _, err := l.client.Projects.GetApprovalConfiguration(project.ID, gitlab.WithContext(ctx))
-	if err != nil {
-		if isPermissionError(err) {
-			l.Logger.Trace("No permission to fetch approval config", "project", project.PathWithNamespace)
-			return nil, nil, nil
-		}
-		return nil, nil, err
+	if errors.Is(err, gitlab.ErrNotFound) {
+		return nil, nil
 	}
+	return approvals, err
+}
 
-	rules, _, err := l.client.Projects.GetProjectApprovalRules(project.ID, &gitlab.GetProjectApprovalRulesListsOptions{}, gitlab.WithContext(ctx))
-	if err != nil {
-		if isPermissionError(err) {
-			l.Logger.Trace("No permission to fetch approval rules", "project", project.PathWithNamespace)
-			return approvals, nil, nil
+// GatherApprovalRules fetches the named approval rules of the project, or nil on an instance that has none.
+func (l *GitLabReposPlugin) GatherApprovalRules(ctx context.Context, project *gitlab.Project) ([]*gitlab.ProjectApprovalRule, error) {
+	opts := &gitlab.GetProjectApprovalRulesListsOptions{ListOptions: gitlab.ListOptions{PerPage: 100, Page: 1}}
+	var all []*gitlab.ProjectApprovalRule
+	for {
+		rules, resp, err := l.client.Projects.GetProjectApprovalRules(project.ID, opts, gitlab.WithContext(ctx))
+		if errors.Is(err, gitlab.ErrNotFound) {
+			return nil, nil
 		}
-		return approvals, nil, err
+		if err != nil {
+			return nil, err
+		}
+		all = append(all, rules...)
+		if resp.NextPage == 0 {
+			return all, nil
+		}
+		opts.Page = resp.NextPage
 	}
-
-	return approvals, rules, nil
 }
 
 // GatherPipelineRuns fetches recent CI/CD pipeline executions within the configured lookback window.
@@ -573,18 +477,14 @@ func (l *GitLabReposPlugin) GatherPipelineRuns(ctx context.Context, project *git
 	opts := &gitlab.ListProjectPipelinesOptions{
 		ListOptions:  gitlab.ListOptions{PerPage: 100, Page: 1},
 		UpdatedAfter: &cutoff,
-		OrderBy:      gitlab.Ptr("updated_at"),
-		Sort:         gitlab.Ptr("desc"),
+		OrderBy:      new("updated_at"),
+		Sort:         new("desc"),
 	}
 
 	var all []*gitlab.PipelineInfo
 	for {
 		pipelines, resp, err := l.client.Pipelines.ListProjectPipelines(project.ID, opts, gitlab.WithContext(ctx))
 		if err != nil {
-			if isPermissionError(err) {
-				l.Logger.Trace("No permission to fetch pipelines", "project", project.PathWithNamespace)
-				return nil, nil
-			}
 			return nil, err
 		}
 		all = append(all, pipelines...)
@@ -604,14 +504,11 @@ func (l *GitLabReposPlugin) GatherPipelineRuns(ctx context.Context, project *git
 func (l *GitLabReposPlugin) FetchLastPipelineRun(ctx context.Context, project *gitlab.Project) (*gitlab.PipelineInfo, error) {
 	opts := &gitlab.ListProjectPipelinesOptions{
 		ListOptions: gitlab.ListOptions{PerPage: 1, Page: 1},
-		OrderBy:     gitlab.Ptr("updated_at"),
-		Sort:        gitlab.Ptr("desc"),
+		OrderBy:     new("updated_at"),
+		Sort:        new("desc"),
 	}
 	pipelines, _, err := l.client.Pipelines.ListProjectPipelines(project.ID, opts, gitlab.WithContext(ctx))
 	if err != nil {
-		if isPermissionError(err) {
-			return nil, nil
-		}
 		return nil, err
 	}
 	if len(pipelines) == 0 {
@@ -629,10 +526,6 @@ func (l *GitLabReposPlugin) GatherEnvironments(ctx context.Context, project *git
 	for {
 		envs, resp, err := l.client.Environments.ListEnvironments(project.ID, opts, gitlab.WithContext(ctx))
 		if err != nil {
-			if isPermissionError(err) {
-				l.Logger.Trace("No permission to fetch environments", "project", project.PathWithNamespace)
-				return nil, nil
-			}
 			return nil, err
 		}
 		all = append(all, envs...)
@@ -644,29 +537,24 @@ func (l *GitLabReposPlugin) GatherEnvironments(ctx context.Context, project *git
 	return all, nil
 }
 
-// GatherPushRules fetches project-level push rules. Returns nil if the feature is unavailable (Free tier).
-func (l *GitLabReposPlugin) GatherPushRules(ctx context.Context, project *gitlab.Project) (*gitlab.ProjectPushRules, error) {
+// GatherPushRules fetches project-level push rules. The second result tells whether the project has the feature, which
+// needs GitLab Premium: GitLab answers 404 without it, before it looks at the permissions of the token.
+func (l *GitLabReposPlugin) GatherPushRules(ctx context.Context, project *gitlab.Project) (*gitlab.ProjectPushRules, bool, error) {
 	rules, _, err := l.client.Projects.GetProjectPushRules(project.ID, gitlab.WithContext(ctx))
-	if err != nil {
-		if isPermissionError(err) {
-			return nil, nil
-		}
-		return nil, err
+	if errors.Is(err, gitlab.ErrNotFound) {
+		return nil, false, nil
 	}
-	return rules, nil
+	return rules, true, err
 }
 
 // FetchLatestRelease returns the most recently published release for the project, or nil if none exist.
 func (l *GitLabReposPlugin) FetchLatestRelease(ctx context.Context, project *gitlab.Project) (*gitlab.Release, error) {
 	releases, _, err := l.client.Releases.ListReleases(project.ID, &gitlab.ListReleasesOptions{
 		ListOptions: gitlab.ListOptions{PerPage: 1, Page: 1},
-		OrderBy:     gitlab.Ptr("released_at"),
-		Sort:        gitlab.Ptr("desc"),
+		OrderBy:     new("released_at"),
+		Sort:        new("desc"),
 	}, gitlab.WithContext(ctx))
 	if err != nil {
-		if isPermissionError(err) {
-			return nil, nil
-		}
 		return nil, err
 	}
 	if len(releases) == 0 {
@@ -826,7 +714,8 @@ func (l *GitLabReposPlugin) EvaluatePolicies(ctx context.Context, data *Saturate
 	return evidences, accumulatedErrors
 }
 
-// isPermissionError returns true if the GitLab API error indicates a permissions or visibility issue.
+// isPermissionError returns true if the GitLab API error indicates a permissions or visibility issue. It is for messages:
+// data that the token may not read is unreadable, and never empty.
 func isPermissionError(err error) bool {
 	if err == nil {
 		return false

@@ -1,0 +1,30 @@
+# Written by harness spec pin. Do not edit.
+apiVersion: harness.ccf.dev/v1alpha1
+kind: SpecLock
+specs:
+  - id: rest
+    format: openapi
+    version: d7b9a6176ab4e279465ba3ee09922cde2b74de47
+    source:
+      url: https://raw.githubusercontent.com/gitlabhq/gitlabhq/d7b9a6176ab4e279465ba3ee09922cde2b74de47/doc/api/openapi/openapi_v3.yaml
+      upstream: https://raw.githubusercontent.com/gitlabhq/gitlabhq/HEAD/doc/api/openapi/openapi_v3.yaml
+      revision: d7b9a6176ab4e279465ba3ee09922cde2b74de47
+      sha256: 86824ed57f22b980836c0ad3bcc372f18d96222696df57cbf0e954932afac3e2
+      bytes: 4334949
+    licence:
+      spdx: CC-BY-SA-4.0
+      source: ""
+      attribution: 'A part of https://raw.githubusercontent.com/gitlabhq/gitlabhq/d7b9a6176ab4e279465ba3ee09922cde2b74de47/doc/api/openapi/openapi_v3.yaml, version d7b9a6176ab4e279465ba3ee09922cde2b74de47, under CC-BY-SA-4.0, whose text is in spec/rest.licence.txt. It was changed: only what the emulator needs was taken.'
+      text:
+        url: https://raw.githubusercontent.com/spdx/license-list-data/67703f3a37fea2bb626dd88c4ac8adb7f8113209/text/CC-BY-SA-4.0.txt
+        path: spec/rest.licence.txt
+        sha256: cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966
+    vendored: true
+    subset:
+      path: spec/rest.json
+      sha256: a82325c852506e49239f8b2723688a89e87ad70e9bba0bf832a95833834d8634
+    index:
+      path: spec/rest.index.json
+      sha256: 0b69863f89c3aac922e365792538e3ea58f36f19be5fcf2139efd20551e8fea6
+    transforms: []
+    uncheckedPatterns: []

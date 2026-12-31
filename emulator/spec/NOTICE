@@ -1,0 +1,1 @@
+spec/rest.json: A part of https://raw.githubusercontent.com/gitlabhq/gitlabhq/d7b9a6176ab4e279465ba3ee09922cde2b74de47/doc/api/openapi/openapi_v3.yaml, version d7b9a6176ab4e279465ba3ee09922cde2b74de47, under CC-BY-SA-4.0, whose text is in spec/rest.licence.txt. It was changed: only what the emulator needs was taken.

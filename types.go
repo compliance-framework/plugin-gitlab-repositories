@@ -56,4 +56,8 @@ type SaturatedProject struct {
 
 	// HasCIConfig indicates whether CI/CD is configured for the project.
 	HasCIConfig bool `json:"has_ci_config"`
+
+	// Unreadable names the fields above that could not be read, by their JSON names, such as "pipeline_runs". Without
+	// it such a field looks like one that is empty, so a policy has to skip when a field that it needs is listed here.
+	Unreadable []string `json:"unreadable"`
 }

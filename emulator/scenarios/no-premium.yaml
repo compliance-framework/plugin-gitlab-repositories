@@ -1,0 +1,10 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: no-premium, description: "An instance without a licence, where nobody can read push rules and approvals" }
+extends: baseline
+state: {}
+faults:
+  - { kind: status, op: getApiV4ProjectsIdPushRule, status: 404 }
+  - { kind: status, op: getApiV4ProjectsIdApprovals, status: 404 }
+  - { kind: status, op: getApiV4ProjectsIdApprovalRules, status: 403 }
+  - { kind: status, op: getApiV4ProjectsIdMergeRequestsMergeRequestIidApprovalState, status: 404 }

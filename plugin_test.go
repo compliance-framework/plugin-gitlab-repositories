@@ -395,8 +395,8 @@ func TestFetchLastPipelineRun_PermissionError(t *testing.T) {
 	})
 
 	pipeline, err := plugin.FetchLastPipelineRun(context.Background(), &gitlab.Project{ID: 1})
-	if err != nil {
-		t.Fatalf("expected nil error for permission error, got %v", err)
+	if !isPermissionError(err) {
+		t.Fatalf("expected the permission error, got %v", err)
 	}
 	if pipeline != nil {
 		t.Error("expected nil pipeline for permission error")
@@ -462,8 +462,8 @@ func TestGatherGroupMembers_PermissionError(t *testing.T) {
 	}
 
 	members, err := plugin.GatherGroupMembers(context.Background())
-	if err != nil {
-		t.Fatalf("expected nil error for permission error, got %v", err)
+	if !isPermissionError(err) {
+		t.Fatalf("expected the permission error, got %v", err)
 	}
 	if members != nil {
 		t.Error("expected nil members for permission error")
@@ -489,8 +489,8 @@ func TestGatherGroupMembers_NotFoundAfterResolution(t *testing.T) {
 	}
 
 	members, err := plugin.GatherGroupMembers(context.Background())
-	if err != nil {
-		t.Fatalf("expected nil error for not found, got %v", err)
+	if !isPermissionError(err) {
+		t.Fatalf("expected the not found, got %v", err)
 	}
 	if members != nil {
 		t.Error("expected nil members for not found")
@@ -536,8 +536,8 @@ func TestGatherPipelineRuns_PermissionError(t *testing.T) {
 	})
 
 	runs, err := plugin.GatherPipelineRuns(context.Background(), &gitlab.Project{ID: 1, PathWithNamespace: "grp/proj"})
-	if err != nil {
-		t.Fatalf("expected nil error for permission error, got %v", err)
+	if !isPermissionError(err) {
+		t.Fatalf("expected the permission error, got %v", err)
 	}
 	if runs != nil {
 		t.Error("expected nil runs for permission error")
@@ -725,8 +725,8 @@ func TestGatherOpenMergeRequests_PermissionError(t *testing.T) {
 	})
 
 	mrs, err := plugin.GatherOpenMergeRequests(context.Background(), &gitlab.Project{ID: 1, PathWithNamespace: "grp/proj"})
-	if err != nil {
-		t.Fatalf("expected nil error for permission error, got %v", err)
+	if !isPermissionError(err) {
+		t.Fatalf("expected the permission error, got %v", err)
 	}
 	if mrs != nil {
 		t.Error("expected nil MRs for permission error")

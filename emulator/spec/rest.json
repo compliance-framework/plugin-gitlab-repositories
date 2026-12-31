@@ -1,0 +1,5684 @@
+{
+  "components": {
+    "schemas": {
+      "APIEntitiesAiSettings": {
+        "properties": {
+          "ai_catalog_restricted_to_group_hierarchy": {
+            "example": false,
+            "type": "boolean"
+          },
+          "ai_usage_data_collection_enabled": {
+            "example": false,
+            "type": "boolean"
+          },
+          "allow_all_unix_sockets": {
+            "example": false,
+            "type": "boolean"
+          },
+          "allow_project_extension": {
+            "example": true,
+            "type": "boolean"
+          },
+          "duo_agent_platform_enabled": {
+            "example": true,
+            "type": "boolean"
+          },
+          "duo_workflow_mcp_enabled": {
+            "example": false,
+            "type": "boolean"
+          },
+          "foundational_agents_default_enabled": {
+            "example": true,
+            "type": "boolean"
+          },
+          "include_recommended_allowed": {
+            "example": false,
+            "type": "boolean"
+          },
+          "minimum_access_level_enable_on_projects": {
+            "example": "maintainer",
+            "type": "string"
+          },
+          "minimum_access_level_execute": {
+            "example": "developer",
+            "type": "string"
+          },
+          "minimum_access_level_execute_async": {
+            "example": "developer",
+            "type": "string"
+          },
+          "minimum_access_level_manage": {
+            "example": "maintainer",
+            "type": "string"
+          },
+          "prompt_injection_protection_level": {
+            "example": "no_checks",
+            "type": "string"
+          },
+          "web_search_enabled": {
+            "example": false,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesApprovalSettings": {
+        "properties": {
+          "approvals_before_merge": {
+            "type": "integer"
+          },
+          "approver_groups": {
+            "$ref": "#/components/schemas/APIEntitiesApproverGroup"
+          },
+          "approvers": {
+            "$ref": "#/components/schemas/APIEntitiesApprover"
+          },
+          "disable_overriding_approvers_per_merge_request": {
+            "type": "boolean"
+          },
+          "merge_requests_author_approval": {
+            "type": "boolean"
+          },
+          "merge_requests_disable_committers_approval": {
+            "type": "boolean"
+          },
+          "require_password_to_approve": {
+            "type": "boolean"
+          },
+          "require_reauthentication_to_approve": {
+            "type": "boolean"
+          },
+          "reset_approvals_on_push": {
+            "type": "boolean"
+          },
+          "selective_code_owner_removals": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesApprover": {
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesApproverGroup": {
+        "properties": {
+          "group": {
+            "$ref": "#/components/schemas/APIEntitiesGroup"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesBasicProjectDetails": {
+        "properties": {
+          "avatar_url": {
+            "example": "http://example.com/uploads/project/avatar/3/uploads/avatar.png",
+            "type": "string"
+          },
+          "created_at": {
+            "example": "2020-05-07T04:27:17.016Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "custom_attributes": {
+            "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+          },
+          "default_branch": {
+            "example": "main",
+            "type": "string"
+          },
+          "description": {
+            "example": "desc",
+            "type": "string"
+          },
+          "forks_count": {
+            "example": 1,
+            "type": "integer"
+          },
+          "http_url_to_repo": {
+            "example": "https://gitlab.example.com/gitlab/gitlab.git",
+            "type": "string"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "last_activity_at": {
+            "example": "2013-09-30T13:46:02Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "license": {
+            "$ref": "#/components/schemas/APIEntitiesLicenseBasic"
+          },
+          "license_url": {
+            "example": "https://gitlab.example.com/gitlab/gitlab/blob/master/LICENCE",
+            "type": "string"
+          },
+          "name": {
+            "example": "project1",
+            "type": "string"
+          },
+          "name_with_namespace": {
+            "example": "John Doe / project1",
+            "type": "string"
+          },
+          "namespace": {
+            "$ref": "#/components/schemas/APIEntitiesNamespaceBasic"
+          },
+          "path": {
+            "example": "project1",
+            "type": "string"
+          },
+          "path_with_namespace": {
+            "example": "namespace1/project1",
+            "type": "string"
+          },
+          "readme_url": {
+            "example": "https://gitlab.example.com/gitlab/gitlab/blob/master/README.md",
+            "type": "string"
+          },
+          "repository_storage": {
+            "example": "default",
+            "type": "string"
+          },
+          "ssh_url_to_repo": {
+            "example": "git@gitlab.example.com:gitlab/gitlab.git",
+            "type": "string"
+          },
+          "star_count": {
+            "example": 1,
+            "type": "integer"
+          },
+          "tag_list": {
+            "example": [
+              "tag"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "topics": {
+            "example": [
+              "topic"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "visibility": {
+            "example": "public",
+            "type": "string"
+          },
+          "web_url": {
+            "example": "https://gitlab.example.com/gitlab/gitlab",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesCiJob": {
+        "properties": {
+          "allow_failure": {
+            "type": "boolean"
+          },
+          "archived": {
+            "example": false,
+            "type": "boolean"
+          },
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesCiJobArtifact"
+            },
+            "type": "array"
+          },
+          "artifacts_expire_at": {
+            "example": "2016-01-19T09:05:50.355Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "artifacts_file": {
+            "$ref": "#/components/schemas/APIEntitiesCiJobArtifactFile"
+          },
+          "commit": {
+            "$ref": "#/components/schemas/APIEntitiesCommit"
+          },
+          "coverage": {
+            "example": 98.29,
+            "format": "float",
+            "type": "number"
+          },
+          "created_at": {
+            "example": "2015-12-24T15:51:21.880Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "duration": {
+            "description": "Time spent running",
+            "example": 0.465,
+            "format": "float",
+            "type": "number"
+          },
+          "erased_at": {
+            "example": "2015-12-24T18:00:29.728Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "failure_reason": {
+            "example": "script_failure",
+            "type": "string"
+          },
+          "finished_at": {
+            "example": "2015-12-24T17:54:31.198Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "example": "deploy_to_production",
+            "type": "string"
+          },
+          "pipeline": {
+            "$ref": "#/components/schemas/APIEntitiesCiPipelineBasic"
+          },
+          "project": {
+            "properties": {
+              "ci_job_token_scope_enabled": {
+                "example": false,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "queued_duration": {
+            "description": "Time spent enqueued",
+            "example": 0.123,
+            "format": "float",
+            "type": "number"
+          },
+          "ref": {
+            "example": "main",
+            "type": "string"
+          },
+          "runner": {
+            "$ref": "#/components/schemas/APIEntitiesCiRunner"
+          },
+          "runner_manager": {
+            "$ref": "#/components/schemas/APIEntitiesCiRunnerManager"
+          },
+          "stage": {
+            "example": "deploy",
+            "type": "string"
+          },
+          "started_at": {
+            "example": "2015-12-24T17:54:30.733Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "example": "waiting_for_resource",
+            "type": "string"
+          },
+          "tag": {
+            "type": "boolean"
+          },
+          "tag_list": {
+            "example": [
+              "ubuntu18",
+              "docker runner"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "user": {
+            "$ref": "#/components/schemas/APIEntitiesUser"
+          },
+          "web_url": {
+            "example": "https://example.com/foo/bar/-/jobs/1",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesCiJobArtifact": {
+        "properties": {
+          "file_format": {
+            "enum": [
+              "raw",
+              "zip",
+              "gzip"
+            ],
+            "example": "zip",
+            "type": "string"
+          },
+          "file_type": {
+            "enum": [
+              "archive",
+              "metadata",
+              "trace",
+              "junit",
+              "sast",
+              "dependency_scanning",
+              "container_scanning",
+              "dast",
+              "codequality",
+              "license_scanning",
+              "performance",
+              "metrics",
+              "metrics_referee",
+              "network_referee",
+              "lsif",
+              "dotenv",
+              "cobertura",
+              "terraform",
+              "accessibility",
+              "cluster_applications",
+              "secret_detection",
+              "requirements",
+              "coverage_fuzzing",
+              "browser_performance",
+              "load_performance",
+              "api_fuzzing",
+              "cluster_image_scanning",
+              "cyclonedx",
+              "requirements_v2",
+              "annotations",
+              "repository_xray",
+              "jacoco",
+              "sarif"
+            ],
+            "example": "archive",
+            "type": "string"
+          },
+          "filename": {
+            "example": "artifacts.zip",
+            "type": "string"
+          },
+          "size": {
+            "example": 1000,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesCiJobArtifactFile": {
+        "properties": {
+          "filename": {
+            "example": "artifacts.zip",
+            "type": "string"
+          },
+          "size": {
+            "example": 1000,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesCiPipelineBasic": {
+        "properties": {
+          "created_at": {
+            "example": "2022-10-21T16:49:48.000+02:00",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "iid": {
+            "example": 2,
+            "type": "integer"
+          },
+          "project_id": {
+            "example": 3,
+            "format": "int64",
+            "type": "integer"
+          },
+          "ref": {
+            "example": "feature-branch",
+            "type": "string"
+          },
+          "sha": {
+            "example": "0ec9e58fdfca6cdd6652c083c9edb53abc0bad52",
+            "type": "string"
+          },
+          "source": {
+            "example": "push",
+            "type": "string"
+          },
+          "status": {
+            "example": "success",
+            "type": "string"
+          },
+          "updated_at": {
+            "example": "2022-10-21T16:49:48.000+02:00",
+            "format": "date-time",
+            "type": "string"
+          },
+          "web_url": {
+            "example": "https://gitlab.example.com/gitlab-org/gitlab-foss/-/pipelines/61",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesCiRunner": {
+        "properties": {
+          "active": {
+            "example": true,
+            "type": "boolean"
+          },
+          "created_at": {
+            "example": "2025-05-03T00:00:00.000Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "created_by": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "description": {
+            "example": "test-1-20150125",
+            "type": "string"
+          },
+          "id": {
+            "example": 8,
+            "format": "int64",
+            "type": "integer"
+          },
+          "ip_address": {
+            "example": "127.0.0.1",
+            "type": "string"
+          },
+          "is_shared": {
+            "example": true,
+            "type": "boolean"
+          },
+          "job_execution_status": {
+            "enum": [
+              "active",
+              "idle"
+            ],
+            "example": "idle",
+            "type": "string"
+          },
+          "name": {
+            "example": "test",
+            "type": "string"
+          },
+          "online": {
+            "example": true,
+            "type": "boolean"
+          },
+          "paused": {
+            "example": false,
+            "type": "boolean"
+          },
+          "runner_type": {
+            "enum": [
+              "instance_type",
+              "group_type",
+              "project_type"
+            ],
+            "example": "instance_type",
+            "type": "string"
+          },
+          "status": {
+            "example": "online",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesCiRunnerManager": {
+        "properties": {
+          "architecture": {
+            "example": "amd64",
+            "type": "string"
+          },
+          "contacted_at": {
+            "example": "2023-10-24T01:27:06.549Z",
+            "type": "string"
+          },
+          "created_at": {
+            "example": "2023-10-24T01:27:06.549Z",
+            "type": "string"
+          },
+          "id": {
+            "example": 8,
+            "format": "int64",
+            "type": "integer"
+          },
+          "ip_address": {
+            "example": "127.0.0.1",
+            "type": "string"
+          },
+          "job_execution_status": {
+            "enum": [
+              "active",
+              "idle"
+            ],
+            "example": "idle",
+            "type": "string"
+          },
+          "platform": {
+            "example": "linux",
+            "type": "string"
+          },
+          "revision": {
+            "example": "91a27b2a",
+            "type": "string"
+          },
+          "status": {
+            "example": "online",
+            "type": "string"
+          },
+          "system_id": {
+            "example": "runner-1",
+            "type": "string"
+          },
+          "version": {
+            "example": "16.11.0",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesClustersAgent": {
+        "properties": {
+          "config_project": {
+            "$ref": "#/components/schemas/APIEntitiesProjectIdentity"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "created_by_user_id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "is_receptive": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesCommit": {
+        "properties": {
+          "author_email": {
+            "example": "john@example.com",
+            "type": "string"
+          },
+          "author_name": {
+            "example": "John Smith",
+            "type": "string"
+          },
+          "authored_date": {
+            "example": "2012-05-28T04:42:42-07:00",
+            "format": "date-time",
+            "type": "string"
+          },
+          "committed_date": {
+            "example": "2012-05-28T04:42:42-07:00",
+            "format": "date-time",
+            "type": "string"
+          },
+          "committer_email": {
+            "example": "jack@example.com",
+            "type": "string"
+          },
+          "committer_name": {
+            "example": "Jack Smith",
+            "type": "string"
+          },
+          "created_at": {
+            "example": "2017-07-26T11:08:53.000+02:00",
+            "format": "date-time",
+            "type": "string"
+          },
+          "extended_trailers": {
+            "example": {
+              "Signed-off-by": [
+                "John Doe <johndoe@gitlab.com>",
+                "Jane Doe <janedoe@gitlab.com>"
+              ]
+            },
+            "type": "object"
+          },
+          "id": {
+            "example": "2695effb5807a22ff3d138d593fd856244e155e7",
+            "type": "string"
+          },
+          "message": {
+            "example": "Initial commit",
+            "type": "string"
+          },
+          "parent_ids": {
+            "example": [
+              "2a4b78934375d7f53875269ffd4f45fd83a84ebe"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "short_id": {
+            "example": "2695effb",
+            "type": "string"
+          },
+          "title": {
+            "example": "Initial commit",
+            "type": "string"
+          },
+          "trailers": {
+            "example": {
+              "Merged-By": "Jane Doe janedoe@gitlab.com"
+            },
+            "type": "object"
+          },
+          "web_url": {
+            "example": "https://gitlab.example.com/janedoe/gitlab-foss/-/commit/ed899a2f4b50b4370feeea94676502b42383c746",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesContainerExpirationPolicy": {
+        "properties": {
+          "cadence": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "string"
+          },
+          "keep_n": {
+            "type": "string"
+          },
+          "name_regex": {
+            "type": "string"
+          },
+          "name_regex_keep": {
+            "type": "string"
+          },
+          "next_run_at": {
+            "type": "string"
+          },
+          "older_than": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesCustomAttribute": {
+        "properties": {
+          "key": {
+            "example": "foo",
+            "type": "string"
+          },
+          "value": {
+            "example": "bar",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesDeployment": {
+        "properties": {
+          "created_at": {
+            "example": "2016-08-11T11:32:35.444Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "deployable": {
+            "$ref": "#/components/schemas/APIEntitiesCiJob"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/APIEntitiesEnvironmentBasic"
+          },
+          "id": {
+            "example": 41,
+            "format": "int64",
+            "type": "integer"
+          },
+          "iid": {
+            "example": 1,
+            "type": "integer"
+          },
+          "ref": {
+            "example": "main",
+            "type": "string"
+          },
+          "sha": {
+            "example": "99d03678b90d914dbb1b109132516d71a4a03ea8",
+            "type": "string"
+          },
+          "status": {
+            "example": "created",
+            "type": "string"
+          },
+          "updated_at": {
+            "example": "2016-08-11T11:32:35.444Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesEnvironment": {
+        "properties": {
+          "auto_stop_at": {
+            "example": "2019-05-25T18:55:13.252Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "auto_stop_setting": {
+            "example": "always",
+            "type": "string"
+          },
+          "cluster_agent": {
+            "$ref": "#/components/schemas/APIEntitiesClustersAgent"
+          },
+          "created_at": {
+            "example": "2019-05-25T18:55:13.252Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "description": {
+            "example": "description",
+            "type": "string"
+          },
+          "external_url": {
+            "example": "https://deploy.gitlab.example.com",
+            "type": "string"
+          },
+          "flux_resource_path": {
+            "type": "string"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "kubernetes_namespace": {
+            "type": "string"
+          },
+          "last_deployment": {
+            "$ref": "#/components/schemas/APIEntitiesDeployment"
+          },
+          "name": {
+            "example": "deploy",
+            "type": "string"
+          },
+          "project": {
+            "$ref": "#/components/schemas/APIEntitiesBasicProjectDetails"
+          },
+          "slug": {
+            "example": "deploy",
+            "type": "string"
+          },
+          "state": {
+            "example": "available",
+            "type": "string"
+          },
+          "tier": {
+            "example": "development",
+            "type": "string"
+          },
+          "updated_at": {
+            "example": "2019-05-25T18:55:13.252Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesEnvironmentBasic": {
+        "properties": {
+          "created_at": {
+            "example": "2019-05-25T18:55:13.252Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "external_url": {
+            "example": "https://deploy.gitlab.example.com",
+            "type": "string"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "example": "deploy",
+            "type": "string"
+          },
+          "slug": {
+            "example": "deploy",
+            "type": "string"
+          },
+          "updated_at": {
+            "example": "2019-05-25T18:55:13.252Z",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesGroup": {
+        "properties": {
+          "allow_personal_snippets": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "auto_devops_enabled": {
+            "type": "string"
+          },
+          "auto_duo_code_review_enabled": {
+            "type": "string"
+          },
+          "avatar_url": {
+            "type": "string"
+          },
+          "built_in_project_templates_enabled": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "crm_enabled": {
+            "type": "boolean"
+          },
+          "custom_attributes": {
+            "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+          },
+          "default_branch": {
+            "type": "string"
+          },
+          "default_branch_protection": {
+            "type": "integer"
+          },
+          "default_branch_protection_defaults": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "duo_code_review_decisions_enabled": {
+            "type": "string"
+          },
+          "duo_core_features_enabled": {
+            "description": "[Experimental] Indicates whether GitLab Duo Core features are enabled for the group",
+            "type": "boolean"
+          },
+          "duo_features_enabled": {
+            "type": "string"
+          },
+          "duo_namespace_access_rules": {
+            "type": "string"
+          },
+          "emails_disabled": {
+            "type": "boolean"
+          },
+          "emails_enabled": {
+            "type": "boolean"
+          },
+          "file_template_project_id": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "full_path": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "ldap_access": {
+            "type": "string"
+          },
+          "ldap_cn": {
+            "type": "string"
+          },
+          "ldap_group_links": {
+            "$ref": "#/components/schemas/APIEntitiesLdapGroupLink"
+          },
+          "lfs_enabled": {
+            "type": "boolean"
+          },
+          "lock_built_in_project_templates_enabled": {
+            "type": "boolean"
+          },
+          "lock_duo_features_enabled": {
+            "type": "string"
+          },
+          "lock_math_rendering_limits_enabled": {
+            "type": "boolean"
+          },
+          "lock_resource_access_token_notify_inherited": {
+            "type": "boolean"
+          },
+          "marked_for_deletion_on": {
+            "type": "string"
+          },
+          "math_rendering_limits_enabled": {
+            "type": "boolean"
+          },
+          "max_artifacts_size": {
+            "type": "integer"
+          },
+          "mentions_disabled": {
+            "type": "string"
+          },
+          "name": {
+            "example": "Diaspora",
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "parent_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "project_creation_level": {
+            "type": "string"
+          },
+          "repository_storage": {
+            "type": "string"
+          },
+          "request_access_enabled": {
+            "type": "boolean"
+          },
+          "require_two_factor_authentication": {
+            "type": "boolean"
+          },
+          "resource_access_token_notify_inherited": {
+            "type": "boolean"
+          },
+          "root_storage_statistics": {
+            "$ref": "#/components/schemas/APIEntitiesNamespaceRootStorageStatistics"
+          },
+          "saml_group_links": {
+            "$ref": "#/components/schemas/APIEntitiesSamlGroupLink"
+          },
+          "share_with_group_lock": {
+            "type": "boolean"
+          },
+          "shared_runners_setting": {
+            "type": "string"
+          },
+          "show_diff_preview_in_email": {
+            "type": "boolean"
+          },
+          "statistics": {
+            "properties": {
+              "job_artifacts_size": {
+                "type": "string"
+              },
+              "lfs_objects_size": {
+                "type": "string"
+              },
+              "packages_size": {
+                "type": "string"
+              },
+              "pipeline_artifacts_size": {
+                "type": "string"
+              },
+              "repository_size": {
+                "type": "string"
+              },
+              "snippets_size": {
+                "type": "string"
+              },
+              "storage_size": {
+                "type": "string"
+              },
+              "uploads_size": {
+                "type": "string"
+              },
+              "wiki_size": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "subgroup_creation_level": {
+            "type": "string"
+          },
+          "two_factor_grace_period": {
+            "type": "integer"
+          },
+          "visibility": {
+            "type": "string"
+          },
+          "web_based_commit_signing_enabled": {
+            "type": "string"
+          },
+          "web_url": {
+            "example": "http://gitlab.example.com/groups/diaspora",
+            "type": "string"
+          },
+          "wiki_access_level": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesGroupDetail": {
+        "properties": {
+          "ai_settings": {
+            "$ref": "#/components/schemas/APIEntitiesAiSettings"
+          },
+          "allow_merge_on_skipped_pipeline": {
+            "type": "string"
+          },
+          "allow_personal_snippets": {
+            "type": "string"
+          },
+          "allowed_email_domains_list": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "auto_ban_user_on_excessive_projects_download": {
+            "type": "string"
+          },
+          "auto_devops_enabled": {
+            "type": "string"
+          },
+          "auto_duo_code_review_enabled": {
+            "type": "string"
+          },
+          "avatar_url": {
+            "type": "string"
+          },
+          "built_in_project_templates_enabled": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "crm_enabled": {
+            "type": "boolean"
+          },
+          "custom_attributes": {
+            "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+          },
+          "default_branch": {
+            "type": "string"
+          },
+          "default_branch_protection": {
+            "type": "integer"
+          },
+          "default_branch_protection_defaults": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "duo_code_review_decisions_enabled": {
+            "type": "string"
+          },
+          "duo_core_features_enabled": {
+            "description": "[Experimental] Indicates whether GitLab Duo Core features are enabled for the group",
+            "type": "boolean"
+          },
+          "duo_features_enabled": {
+            "type": "string"
+          },
+          "duo_namespace_access_rules": {
+            "type": "string"
+          },
+          "emails_disabled": {
+            "type": "boolean"
+          },
+          "emails_enabled": {
+            "type": "boolean"
+          },
+          "enabled_git_access_protocol": {
+            "example": "ssh",
+            "type": "string"
+          },
+          "experiment_features_enabled": {
+            "type": "string"
+          },
+          "extra_shared_runners_minutes_limit": {
+            "type": "string"
+          },
+          "file_template_project_id": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "full_path": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "ip_restriction_ranges": {
+            "type": "string"
+          },
+          "ldap_access": {
+            "type": "string"
+          },
+          "ldap_cn": {
+            "type": "string"
+          },
+          "ldap_group_links": {
+            "$ref": "#/components/schemas/APIEntitiesLdapGroupLink"
+          },
+          "lfs_enabled": {
+            "type": "boolean"
+          },
+          "lock_built_in_project_templates_enabled": {
+            "type": "boolean"
+          },
+          "lock_duo_features_enabled": {
+            "type": "string"
+          },
+          "lock_math_rendering_limits_enabled": {
+            "type": "boolean"
+          },
+          "lock_require_sha_for_merge": {
+            "type": "boolean"
+          },
+          "lock_resource_access_token_notify_inherited": {
+            "type": "boolean"
+          },
+          "marked_for_deletion_on": {
+            "type": "string"
+          },
+          "math_rendering_limits_enabled": {
+            "type": "boolean"
+          },
+          "max_artifacts_size": {
+            "type": "integer"
+          },
+          "membership_lock": {
+            "type": "string"
+          },
+          "mentions_disabled": {
+            "type": "string"
+          },
+          "name": {
+            "example": "Diaspora",
+            "type": "string"
+          },
+          "only_allow_merge_if_all_discussions_are_resolved": {
+            "type": "string"
+          },
+          "only_allow_merge_if_pipeline_succeeds": {
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "parent_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "prevent_forking_outside_group": {
+            "type": "string"
+          },
+          "prevent_sharing_groups_outside_hierarchy": {
+            "type": "boolean"
+          },
+          "project_creation_level": {
+            "type": "string"
+          },
+          "projects": {
+            "$ref": "#/components/schemas/APIEntitiesProject"
+          },
+          "repository_storage": {
+            "type": "string"
+          },
+          "request_access_enabled": {
+            "type": "boolean"
+          },
+          "require_sha_for_merge": {
+            "type": "boolean"
+          },
+          "require_two_factor_authentication": {
+            "type": "boolean"
+          },
+          "resource_access_token_notify_inherited": {
+            "type": "boolean"
+          },
+          "root_storage_statistics": {
+            "$ref": "#/components/schemas/APIEntitiesNamespaceRootStorageStatistics"
+          },
+          "runners_token": {
+            "example": "b8bc4a7a29eb76ea83cf79e4908c2b",
+            "type": "string"
+          },
+          "saml_group_links": {
+            "$ref": "#/components/schemas/APIEntitiesSamlGroupLink"
+          },
+          "service_access_tokens_expiration_enforced": {
+            "type": "string"
+          },
+          "share_with_group_lock": {
+            "type": "boolean"
+          },
+          "shared_projects": {
+            "$ref": "#/components/schemas/APIEntitiesProject"
+          },
+          "shared_runners_minutes_limit": {
+            "type": "string"
+          },
+          "shared_runners_setting": {
+            "type": "string"
+          },
+          "shared_with_groups": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "show_diff_preview_in_email": {
+            "type": "boolean"
+          },
+          "statistics": {
+            "properties": {
+              "job_artifacts_size": {
+                "type": "string"
+              },
+              "lfs_objects_size": {
+                "type": "string"
+              },
+              "packages_size": {
+                "type": "string"
+              },
+              "pipeline_artifacts_size": {
+                "type": "string"
+              },
+              "repository_size": {
+                "type": "string"
+              },
+              "snippets_size": {
+                "type": "string"
+              },
+              "storage_size": {
+                "type": "string"
+              },
+              "uploads_size": {
+                "type": "string"
+              },
+              "wiki_size": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "step_up_auth_required_oauth_provider": {
+            "description": "OAuth provider required for step-up authentication.",
+            "type": "string"
+          },
+          "subgroup_creation_level": {
+            "type": "string"
+          },
+          "two_factor_grace_period": {
+            "type": "integer"
+          },
+          "unique_project_download_limit": {
+            "type": "string"
+          },
+          "unique_project_download_limit_alertlist": {
+            "type": "string"
+          },
+          "unique_project_download_limit_allowlist": {
+            "type": "string"
+          },
+          "unique_project_download_limit_interval_in_seconds": {
+            "type": "string"
+          },
+          "visibility": {
+            "type": "string"
+          },
+          "web_based_commit_signing_enabled": {
+            "type": "string"
+          },
+          "web_url": {
+            "example": "http://gitlab.example.com/groups/diaspora",
+            "type": "string"
+          },
+          "wiki_access_level": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesIdentity": {
+        "properties": {
+          "extern_uid": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "saml_provider_id": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesIssuableReferences": {
+        "properties": {
+          "full": {
+            "example": "test&6",
+            "type": "string"
+          },
+          "relative": {
+            "example": "&6",
+            "type": "string"
+          },
+          "short": {
+            "example": "&6",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesIssuableTimeStats": {
+        "properties": {
+          "human_time_estimate": {
+            "example": "3h 30m",
+            "type": "string"
+          },
+          "human_total_time_spent": {
+            "example": "1h",
+            "type": "string"
+          },
+          "time_estimate": {
+            "example": 12600,
+            "type": "integer"
+          },
+          "total_time_spent": {
+            "example": 3600,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesLdapGroupLink": {
+        "properties": {
+          "cn": {
+            "example": "ldap-group-1",
+            "type": "string"
+          },
+          "filter": {
+            "example": "id >= 500",
+            "type": "string"
+          },
+          "group_access": {
+            "example": 10,
+            "type": "integer"
+          },
+          "member_role_id": {
+            "example": 12,
+            "format": "int64",
+            "type": "integer"
+          },
+          "provider": {
+            "example": "ldapmain",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesLicenseBasic": {
+        "properties": {
+          "html_url": {
+            "example": "http://choosealicense.com/licenses/gpl-3.0",
+            "type": "string"
+          },
+          "key": {
+            "example": "gpl-3.0",
+            "type": "string"
+          },
+          "name": {
+            "example": "GNU General Public License v3.0",
+            "type": "string"
+          },
+          "nickname": {
+            "example": "GNU GPLv3",
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesMember": {
+        "properties": {
+          "access_level": {
+            "type": "string"
+          },
+          "avatar_path": {
+            "example": "/user/avatar/28/The-Big-Lebowski-400-400.png",
+            "type": "string"
+          },
+          "avatar_url": {
+            "example": "https://gravatar.com/avatar/1",
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "created_by": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "custom_attributes": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+            },
+            "type": "array"
+          },
+          "email": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          },
+          "group_saml_identity": {
+            "$ref": "#/components/schemas/APIEntitiesIdentity"
+          },
+          "group_scim_identity": {
+            "$ref": "#/components/schemas/APIEntitiesScimIdentity"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "is_using_seat": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "member_role": {
+            "$ref": "#/components/schemas/APIEntitiesMemberRole"
+          },
+          "membership_state": {
+            "type": "string"
+          },
+          "name": {
+            "example": "Administrator",
+            "type": "string"
+          },
+          "override": {
+            "type": "string"
+          },
+          "public_email": {
+            "example": "john@example.com",
+            "type": "string"
+          },
+          "state": {
+            "example": "active",
+            "type": "string"
+          },
+          "two_factor_enabled": {
+            "type": "boolean"
+          },
+          "username": {
+            "example": "admin",
+            "type": "string"
+          },
+          "web_url": {
+            "example": "https://gitlab.example.com/root",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesMemberRole": {
+        "properties": {
+          "admin_ai_catalog_item": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_ai_catalog_item_consumer": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_cicd_variables": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_compliance_framework": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_group_member": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_integrations": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_merge_request": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_protected_branch": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_protected_environments": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_push_rules": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_runners": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_security_attributes": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_terraform_state": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_vulnerability": {
+            "default": false,
+            "type": "boolean"
+          },
+          "admin_web_hook": {
+            "default": false,
+            "type": "boolean"
+          },
+          "apply_security_scan_profiles": {
+            "default": false,
+            "type": "boolean"
+          },
+          "archive_project": {
+            "default": false,
+            "type": "boolean"
+          },
+          "base_access_level": {
+            "enum": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              40
+            ],
+            "example": 40,
+            "type": "integer"
+          },
+          "create_security_scan_profiles": {
+            "default": false,
+            "type": "boolean"
+          },
+          "delete_security_scan_profiles": {
+            "default": false,
+            "type": "boolean"
+          },
+          "description": {
+            "example": "Guest user who can also read_code",
+            "type": "string"
+          },
+          "destroy_package": {
+            "default": false,
+            "type": "boolean"
+          },
+          "group_id": {
+            "example": 2,
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "example": 2,
+            "format": "int64",
+            "type": "integer"
+          },
+          "manage_deploy_tokens": {
+            "default": false,
+            "type": "boolean"
+          },
+          "manage_group_access_tokens": {
+            "default": false,
+            "type": "boolean"
+          },
+          "manage_merge_request_settings": {
+            "default": false,
+            "type": "boolean"
+          },
+          "manage_project_access_tokens": {
+            "default": false,
+            "type": "boolean"
+          },
+          "manage_security_policy_link": {
+            "default": false,
+            "type": "boolean"
+          },
+          "name": {
+            "example": "Custom guest",
+            "type": "string"
+          },
+          "read_admin_cicd": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_admin_groups": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_admin_monitoring": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_admin_projects": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_admin_subscription": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_admin_users": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_agent_artifacts": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_code": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_compliance_dashboard": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_crm_contact": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_dependency": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_runners": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_security_attribute": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_security_scan_profiles": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_virtual_registry": {
+            "default": false,
+            "type": "boolean"
+          },
+          "read_vulnerability": {
+            "default": false,
+            "type": "boolean"
+          },
+          "remove_group": {
+            "default": false,
+            "type": "boolean"
+          },
+          "remove_project": {
+            "default": false,
+            "type": "boolean"
+          },
+          "update_sec_ai_workflow_settings": {
+            "default": false,
+            "type": "boolean"
+          },
+          "update_security_scan_profiles": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesMergeRequestApprovalRuleSourceRule": {
+        "properties": {
+          "approvals_required": {
+            "example": 2,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesMergeRequestApprovalState": {
+        "properties": {
+          "approval_rules_overwritten": {
+            "type": "boolean"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesMergeRequestApprovalStateRule"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesMergeRequestApprovalStateRule": {
+        "properties": {
+          "approvals_required": {
+            "example": 2,
+            "type": "integer"
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "approved_by": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesUserBasic"
+            },
+            "type": "array"
+          },
+          "code_owner": {
+            "type": "boolean"
+          },
+          "contains_hidden_groups": {
+            "type": "boolean"
+          },
+          "eligible_approvers": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesUserBasic"
+            },
+            "type": "array"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesGroup"
+            },
+            "type": "array"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "example": "QA",
+            "type": "string"
+          },
+          "overridden": {
+            "type": "boolean"
+          },
+          "report_type": {
+            "type": "string"
+          },
+          "rule_type": {
+            "example": "regular",
+            "type": "string"
+          },
+          "section": {
+            "example": "Backend",
+            "type": "string"
+          },
+          "source_rule": {
+            "$ref": "#/components/schemas/APIEntitiesMergeRequestApprovalRuleSourceRule"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesUserBasic"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesMergeRequestAuthor": {
+        "properties": {
+          "avatar_path": {
+            "example": "/user/avatar/28/The-Big-Lebowski-400-400.png",
+            "type": "string"
+          },
+          "avatar_url": {
+            "example": "https://gravatar.com/avatar/1",
+            "type": "string"
+          },
+          "bot": {
+            "example": false,
+            "type": "boolean"
+          },
+          "custom_attributes": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+            },
+            "type": "array"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "name": {
+            "example": "Administrator",
+            "type": "string"
+          },
+          "public_email": {
+            "example": "john@example.com",
+            "type": "string"
+          },
+          "state": {
+            "example": "active",
+            "type": "string"
+          },
+          "username": {
+            "example": "admin",
+            "type": "string"
+          },
+          "web_url": {
+            "example": "https://gitlab.example.com/root",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesMergeRequestBasic": {
+        "properties": {
+          "allow_collaboration": {
+            "type": "boolean"
+          },
+          "allow_maintainer_to_push": {
+            "type": "boolean"
+          },
+          "approvals_before_merge": {
+            "example": 2,
+            "type": "integer"
+          },
+          "assignee": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "assignees": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "author": {
+            "$ref": "#/components/schemas/APIEntitiesMergeRequestAuthor"
+          },
+          "blocking_discussions_resolved": {
+            "type": "boolean"
+          },
+          "closed_at": {
+            "example": "2022-01-31T15:10:45.080Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "closed_by": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "created_at": {
+            "example": "2022-08-17T12:46:35.053Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "description": {
+            "example": "Repellendus impedit et vel velit dignissimos.",
+            "type": "string"
+          },
+          "description_html": {
+            "type": "string"
+          },
+          "detailed_merge_status": {
+            "example": "mergeable",
+            "type": "string"
+          },
+          "discussion_locked": {
+            "type": "boolean"
+          },
+          "downvotes": {
+            "type": "integer"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "force_remove_source_branch": {
+            "type": "boolean"
+          },
+          "has_conflicts": {
+            "type": "boolean"
+          },
+          "id": {
+            "example": 84,
+            "format": "int64",
+            "type": "integer"
+          },
+          "iid": {
+            "example": 14,
+            "type": "integer"
+          },
+          "imported": {
+            "type": "boolean"
+          },
+          "imported_from": {
+            "example": "bitbucket",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "merge_after": {
+            "example": "2022-01-31T15:10:45.080Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "merge_commit_sha": {
+            "example": "1234abcd",
+            "type": "string"
+          },
+          "merge_status": {
+            "example": "unchecked",
+            "type": "string"
+          },
+          "merge_user": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "merge_when_pipeline_succeeds": {
+            "type": "boolean"
+          },
+          "merged_at": {
+            "example": "2022-01-31T15:10:45.080Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "merged_by": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "milestone": {
+            "$ref": "#/components/schemas/APIEntitiesMilestone"
+          },
+          "prepared_at": {
+            "example": "2022-01-31T15:10:45.080Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "project_id": {
+            "example": 4,
+            "format": "int64",
+            "type": "integer"
+          },
+          "reference": {
+            "example": "!1",
+            "type": "string"
+          },
+          "references": {
+            "$ref": "#/components/schemas/APIEntitiesIssuableReferences"
+          },
+          "reviewers": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "sha": {
+            "example": "1234abcd",
+            "type": "string"
+          },
+          "should_remove_source_branch": {
+            "type": "boolean"
+          },
+          "source_branch": {
+            "type": "string"
+          },
+          "source_project_id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "squash": {
+            "type": "boolean"
+          },
+          "squash_commit_sha": {
+            "example": "1234abcd",
+            "type": "string"
+          },
+          "squash_on_merge": {
+            "type": "boolean"
+          },
+          "state": {
+            "example": "closed",
+            "type": "string"
+          },
+          "target_branch": {
+            "type": "string"
+          },
+          "target_project_id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "task_completion_status": {
+            "$ref": "#/components/schemas/APIEntitiesTaskCompletionStatus"
+          },
+          "time_stats": {
+            "$ref": "#/components/schemas/APIEntitiesIssuableTimeStats"
+          },
+          "title": {
+            "example": "Impedit et ut et dolores vero provident ullam est",
+            "type": "string"
+          },
+          "title_html": {
+            "type": "string"
+          },
+          "updated_at": {
+            "example": "2022-11-14T17:22:01.470Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "upvotes": {
+            "type": "integer"
+          },
+          "user_notes_count": {
+            "type": "integer"
+          },
+          "web_url": {
+            "example": "https://gitlab.example.com/my-group/my-project/-/merge_requests/1",
+            "type": "string"
+          },
+          "work_in_progress": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesMilestone": {
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string"
+          },
+          "expired": {
+            "type": "boolean"
+          },
+          "group_id": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "iid": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "project_id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "web_url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesMilestoneWithStats": {
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string"
+          },
+          "expired": {
+            "type": "boolean"
+          },
+          "group_id": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "iid": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "issue_stats": {
+            "properties": {
+              "closed": {
+                "example": 5,
+                "type": "integer"
+              },
+              "total": {
+                "example": 10,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "project_id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "web_url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesNamespaceBasic": {
+        "properties": {
+          "avatar_url": {
+            "example": "https://example.com/avatar/12345",
+            "type": "string"
+          },
+          "full_path": {
+            "example": "group/my_project",
+            "type": "string"
+          },
+          "id": {
+            "example": 2,
+            "format": "int64",
+            "type": "integer"
+          },
+          "kind": {
+            "example": "project",
+            "type": "string"
+          },
+          "name": {
+            "example": "project",
+            "type": "string"
+          },
+          "parent_id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "path": {
+            "example": "my_project",
+            "type": "string"
+          },
+          "web_url": {
+            "example": "https://example.com/group/my_project",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesNamespaceRootStorageStatistics": {
+        "properties": {
+          "build_artifacts_size": {
+            "description": "CI artifacts size in bytes.",
+            "type": "integer"
+          },
+          "container_registry_size": {
+            "description": "container registry size in bytes.",
+            "type": "integer"
+          },
+          "container_registry_size_is_estimated": {
+            "description": "Indicates whether the deduplicated container registry size for the namespace is an estimated value or not.",
+            "type": "boolean"
+          },
+          "dependency_proxy_size": {
+            "description": "Dependency Proxy sizes in bytes.",
+            "type": "integer"
+          },
+          "lfs_objects_size": {
+            "description": "LFS objects size in bytes.",
+            "type": "integer"
+          },
+          "packages_size": {
+            "description": "Packages size in bytes.",
+            "type": "integer"
+          },
+          "pipeline_artifacts_size": {
+            "description": "CI pipeline artifacts size in bytes.",
+            "type": "integer"
+          },
+          "repository_size": {
+            "description": "Git repository size in bytes.",
+            "type": "integer"
+          },
+          "snippets_size": {
+            "description": "Snippets size in bytes.",
+            "type": "integer"
+          },
+          "storage_size": {
+            "description": "Total storage in bytes.",
+            "type": "integer"
+          },
+          "uploads_size": {
+            "description": "Uploads size in bytes.",
+            "type": "integer"
+          },
+          "wiki_size": {
+            "description": "Wiki size in bytes.",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesProject": {
+        "properties": {
+          "_links": {
+            "properties": {
+              "cluster_agents": {
+                "example": "https://gitlab.example.com/api/v4/projects/4/cluster_agents",
+                "type": "string"
+              },
+              "events": {
+                "example": "https://gitlab.example.com/api/v4/projects/4/events",
+                "type": "string"
+              },
+              "issues": {
+                "example": "https://gitlab.example.com/api/v4/projects/4/issues",
+                "type": "string"
+              },
+              "labels": {
+                "example": "https://gitlab.example.com/api/v4/projects/4/labels",
+                "type": "string"
+              },
+              "members": {
+                "example": "https://gitlab.example.com/api/v4/projects/4/members",
+                "type": "string"
+              },
+              "merge_requests": {
+                "example": "https://gitlab.example.com/api/v4/projects/4/merge_requests",
+                "type": "string"
+              },
+              "repo_branches": {
+                "example": "https://gitlab.example.com/api/v4/projects/4/repository/branches",
+                "type": "string"
+              },
+              "self": {
+                "example": "https://gitlab.example.com/api/v4/projects/4",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "allow_merge_on_skipped_pipeline": {
+            "type": "boolean"
+          },
+          "allow_pipeline_trigger_approve_deployment": {
+            "type": "boolean"
+          },
+          "analytics_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "approvals_before_merge": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "auto_cancel_pending_pipelines": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "auto_devops_deploy_strategy": {
+            "example": "continuous",
+            "type": "string"
+          },
+          "auto_devops_enabled": {
+            "type": "boolean"
+          },
+          "auto_duo_code_review_enabled": {
+            "type": "string"
+          },
+          "autoclose_referenced_issues": {
+            "type": "boolean"
+          },
+          "automatic_rebase_enabled": {
+            "type": "boolean"
+          },
+          "avatar_url": {
+            "example": "http://example.com/uploads/project/avatar/3/uploads/avatar.png",
+            "type": "string"
+          },
+          "build_git_strategy": {
+            "example": "fetch",
+            "type": "string"
+          },
+          "build_timeout": {
+            "example": 3600,
+            "type": "integer"
+          },
+          "builds_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "can_create_merge_request_in": {
+            "type": "boolean"
+          },
+          "ci_allow_fork_pipelines_to_run_in_parent_project": {
+            "type": "boolean"
+          },
+          "ci_config_path": {
+            "example": "",
+            "type": "string"
+          },
+          "ci_default_git_depth": {
+            "example": 20,
+            "type": "integer"
+          },
+          "ci_delete_pipelines_in_seconds": {
+            "example": 86400,
+            "type": "integer"
+          },
+          "ci_display_pipeline_variables": {
+            "type": "boolean"
+          },
+          "ci_forward_deployment_enabled": {
+            "type": "boolean"
+          },
+          "ci_forward_deployment_rollback_allowed": {
+            "type": "boolean"
+          },
+          "ci_id_token_sub_claim_components": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "ci_job_token_scope_enabled": {
+            "type": "boolean"
+          },
+          "ci_pipeline_variables_minimum_override_role": {
+            "type": "string"
+          },
+          "ci_push_repository_for_job_token_allowed": {
+            "type": "boolean"
+          },
+          "ci_restrict_pipeline_cancellation_role": {
+            "type": "string"
+          },
+          "ci_separated_caches": {
+            "type": "boolean"
+          },
+          "ci_skip_branch_pipelines_for_mrs": {
+            "type": "boolean"
+          },
+          "compliance_frameworks": {
+            "type": "string"
+          },
+          "container_expiration_policy": {
+            "$ref": "#/components/schemas/APIEntitiesContainerExpirationPolicy"
+          },
+          "container_registry_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "container_registry_enabled": {
+            "type": "boolean"
+          },
+          "container_registry_image_prefix": {
+            "example": "registry.gitlab.example.com/gitlab/gitlab-client",
+            "type": "string"
+          },
+          "created_at": {
+            "example": "2020-05-07T04:27:17.016Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "creator_id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "custom_attributes": {
+            "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+          },
+          "default_branch": {
+            "example": "main",
+            "type": "string"
+          },
+          "description": {
+            "example": "desc",
+            "type": "string"
+          },
+          "description_html": {
+            "type": "string"
+          },
+          "duo_code_review_decisions_enabled": {
+            "type": "string"
+          },
+          "duo_dependency_bump_breaking_changes_enabled": {
+            "type": "string"
+          },
+          "duo_foundational_flows_enabled": {
+            "type": "string"
+          },
+          "duo_remote_flows_enabled": {
+            "type": "string"
+          },
+          "duo_sast_fp_detection_enabled": {
+            "type": "string"
+          },
+          "duo_sast_vr_workflow_enabled": {
+            "type": "string"
+          },
+          "duo_secret_detection_fp_enabled": {
+            "type": "string"
+          },
+          "emails_disabled": {
+            "type": "boolean"
+          },
+          "emails_enabled": {
+            "type": "boolean"
+          },
+          "empty_repo": {
+            "type": "boolean"
+          },
+          "enforce_auth_checks_on_uploads": {
+            "type": "boolean"
+          },
+          "environments_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "external_authorization_classification_label": {
+            "type": "string"
+          },
+          "feature_flags_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "forked_from_project": {
+            "$ref": "#/components/schemas/APIEntitiesBasicProjectDetails"
+          },
+          "forking_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "forks_count": {
+            "example": 1,
+            "type": "integer"
+          },
+          "group_runners_enabled": {
+            "type": "boolean"
+          },
+          "http_url_to_repo": {
+            "example": "https://gitlab.example.com/gitlab/gitlab.git",
+            "type": "string"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "import_error": {
+            "example": "Import error",
+            "type": "string"
+          },
+          "import_status": {
+            "example": "none",
+            "type": "string"
+          },
+          "import_type": {
+            "example": "git",
+            "type": "string"
+          },
+          "import_url": {
+            "example": "https://gitlab.com/gitlab/gitlab.git",
+            "type": "string"
+          },
+          "infrastructure_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "issue_branch_template": {
+            "example": "%(title)",
+            "type": "string"
+          },
+          "issues_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "issues_enabled": {
+            "type": "boolean"
+          },
+          "issues_template": {
+            "type": "string"
+          },
+          "jobs_enabled": {
+            "type": "boolean"
+          },
+          "keep_latest_artifact": {
+            "type": "boolean"
+          },
+          "last_activity_at": {
+            "example": "2013-09-30T13:46:02Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "lfs_enabled": {
+            "type": "boolean"
+          },
+          "license": {
+            "$ref": "#/components/schemas/APIEntitiesLicenseBasic"
+          },
+          "license_url": {
+            "example": "https://gitlab.example.com/gitlab/gitlab/blob/master/LICENCE",
+            "type": "string"
+          },
+          "marked_for_deletion_at": {
+            "example": "2020-05-07T04:27:17.016Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "marked_for_deletion_on": {
+            "example": "2020-05-07T04:27:17.016Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "max_artifacts_size": {
+            "type": "integer"
+          },
+          "max_pipelines_per_merge_train": {
+            "type": "string"
+          },
+          "merge_commit_template": {
+            "example": "%(title)",
+            "type": "string"
+          },
+          "merge_method": {
+            "example": "merge",
+            "type": "string"
+          },
+          "merge_pipelines_enabled": {
+            "type": "string"
+          },
+          "merge_request_title_regex": {
+            "example": "/Title of merge request/",
+            "type": "string"
+          },
+          "merge_request_title_regex_description": {
+            "example": "This requires the title to include a Jira label",
+            "type": "string"
+          },
+          "merge_requests_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "merge_requests_enabled": {
+            "type": "boolean"
+          },
+          "merge_requests_template": {
+            "type": "string"
+          },
+          "merge_train_enforcement": {
+            "type": "string"
+          },
+          "merge_trains_enabled": {
+            "type": "string"
+          },
+          "merge_trains_skip_train_allowed": {
+            "type": "string"
+          },
+          "mirror": {
+            "type": "string"
+          },
+          "mirror_overwrites_diverged_branches": {
+            "type": "string"
+          },
+          "mirror_trigger_builds": {
+            "type": "string"
+          },
+          "mirror_user_id": {
+            "type": "string"
+          },
+          "model_experiments_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "model_registry_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "monitor_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "mr_default_target_self": {
+            "type": "boolean"
+          },
+          "mr_default_title_template": {
+            "example": "%(source_branch)",
+            "type": "string"
+          },
+          "name": {
+            "example": "project1",
+            "type": "string"
+          },
+          "name_with_namespace": {
+            "example": "John Doe / project1",
+            "type": "string"
+          },
+          "namespace": {
+            "$ref": "#/components/schemas/APIEntitiesNamespaceBasic"
+          },
+          "only_allow_merge_if_all_discussions_are_resolved": {
+            "type": "boolean"
+          },
+          "only_allow_merge_if_all_status_checks_passed": {
+            "type": "string"
+          },
+          "only_allow_merge_if_pipeline_succeeds": {
+            "type": "boolean"
+          },
+          "only_mirror_protected_branches": {
+            "type": "string"
+          },
+          "open_issues_count": {
+            "example": 1,
+            "type": "integer"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "package_registry_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "packages_enabled": {
+            "type": "boolean"
+          },
+          "pages_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "path": {
+            "example": "project1",
+            "type": "string"
+          },
+          "path_with_namespace": {
+            "example": "namespace1/project1",
+            "type": "string"
+          },
+          "pre_receive_secret_detection_enabled": {
+            "type": "boolean"
+          },
+          "prevent_merge_without_jira_issue": {
+            "type": "string"
+          },
+          "printing_merge_request_link_enabled": {
+            "type": "boolean"
+          },
+          "protect_merge_request_pipelines": {
+            "type": "boolean"
+          },
+          "public_jobs": {
+            "type": "boolean"
+          },
+          "readme_url": {
+            "example": "https://gitlab.example.com/gitlab/gitlab/blob/master/README.md",
+            "type": "string"
+          },
+          "releases_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "remove_source_branch_after_merge": {
+            "type": "boolean"
+          },
+          "repository_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "repository_object_format": {
+            "example": "sha1",
+            "type": "string"
+          },
+          "repository_storage": {
+            "example": "default",
+            "type": "string"
+          },
+          "request_access_enabled": {
+            "type": "boolean"
+          },
+          "requirements_access_level": {
+            "type": "string"
+          },
+          "requirements_enabled": {
+            "type": "string"
+          },
+          "resolve_outdated_diff_discussions": {
+            "type": "boolean"
+          },
+          "resource_group_default_process_mode": {
+            "example": "unordered",
+            "type": "string"
+          },
+          "restrict_user_defined_variables": {
+            "type": "boolean"
+          },
+          "reviewer_assignment_strategy": {
+            "example": "code_owners",
+            "type": "string"
+          },
+          "runner_token_expiration_interval": {
+            "example": 3600,
+            "type": "integer"
+          },
+          "runners_token": {
+            "example": "b8547b1dc37721d05889db52fa2f02",
+            "type": "string"
+          },
+          "secret_push_protection_enabled": {
+            "type": "boolean"
+          },
+          "security_and_compliance_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "security_and_compliance_enabled": {
+            "type": "string"
+          },
+          "security_policy_pipeline_must_succeed": {
+            "description": "Require all security policy pipelines to succeed before merge requests can be merged.",
+            "type": "boolean"
+          },
+          "service_desk_address": {
+            "example": "address@example.com",
+            "type": "string"
+          },
+          "service_desk_enabled": {
+            "type": "boolean"
+          },
+          "shared_runners_enabled": {
+            "type": "boolean"
+          },
+          "shared_with_groups": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "show_diff_preview_in_email": {
+            "type": "boolean"
+          },
+          "snippets_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "snippets_enabled": {
+            "type": "boolean"
+          },
+          "spp_repository_pipeline_access": {
+            "description": "The spp_repository_pipeline_access setting is only visible if the security_orchestration_policies feature is available.",
+            "type": "boolean"
+          },
+          "squash_commit_template": {
+            "example": "%(source_branch)",
+            "type": "string"
+          },
+          "squash_option": {
+            "example": "default_off",
+            "type": "string"
+          },
+          "ssh_url_to_repo": {
+            "example": "git@gitlab.example.com:gitlab/gitlab.git",
+            "type": "string"
+          },
+          "star_count": {
+            "example": 1,
+            "type": "integer"
+          },
+          "statistics": {
+            "$ref": "#/components/schemas/APIEntitiesProjectStatistics"
+          },
+          "suggestion_commit_message": {
+            "example": "Suggestion message",
+            "type": "string"
+          },
+          "tag_list": {
+            "example": [
+              "tag"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "topics": {
+            "example": [
+              "topic"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "example": "2020-05-07T04:27:17.016Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "visibility": {
+            "example": "public",
+            "type": "string"
+          },
+          "warn_about_potentially_unwanted_characters": {
+            "type": "boolean"
+          },
+          "web_based_commit_signing_enabled": {
+            "type": "string"
+          },
+          "web_url": {
+            "example": "https://gitlab.example.com/gitlab/gitlab",
+            "type": "string"
+          },
+          "wiki_access_level": {
+            "example": "enabled",
+            "type": "string"
+          },
+          "wiki_enabled": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesProjectApprovalRule": {
+        "properties": {
+          "applies_to_all_protected_branches": {
+            "type": "boolean"
+          },
+          "approvals_required": {
+            "example": 2,
+            "type": "integer"
+          },
+          "contains_hidden_groups": {
+            "type": "boolean"
+          },
+          "coverage_minimum_threshold": {
+            "example": 80,
+            "type": "number"
+          },
+          "eligible_approvers": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesUserBasic"
+            },
+            "type": "array"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesGroup"
+            },
+            "type": "array"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "example": "QA",
+            "type": "string"
+          },
+          "protected_branches": {
+            "$ref": "#/components/schemas/APIEntitiesProtectedBranch"
+          },
+          "report_type": {
+            "type": "string"
+          },
+          "rule_type": {
+            "example": "regular",
+            "type": "string"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesUserBasic"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesProjectIdentity": {
+        "properties": {
+          "created_at": {
+            "example": "2020-05-07T04:27:17.016Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "description": {
+            "example": "desc",
+            "type": "string"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "example": "project1",
+            "type": "string"
+          },
+          "name_with_namespace": {
+            "example": "John Doe / project1",
+            "type": "string"
+          },
+          "path": {
+            "example": "project1",
+            "type": "string"
+          },
+          "path_with_namespace": {
+            "example": "namespace1/project1",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesProjectPushRule": {
+        "properties": {
+          "author_email_regex": {
+            "example": "@my-company.com$",
+            "type": "string"
+          },
+          "branch_name_regex": {
+            "example": "(feature|hotfix)\\/.*",
+            "type": "string"
+          },
+          "commit_committer_check": {
+            "example": true,
+            "type": "boolean"
+          },
+          "commit_committer_name_check": {
+            "example": true,
+            "type": "boolean"
+          },
+          "commit_message_negative_regex": {
+            "example": "ssh\\:\\/\\/",
+            "type": "string"
+          },
+          "commit_message_regex": {
+            "example": "Fixed \\d+\\..*",
+            "type": "string"
+          },
+          "created_at": {
+            "example": "2020-08-31T15:53:00.073Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "deny_delete_tag": {
+            "example": true,
+            "type": "boolean"
+          },
+          "file_name_regex": {
+            "example": "(jar|exe)$",
+            "type": "string"
+          },
+          "id": {
+            "example": 2,
+            "format": "int64",
+            "type": "integer"
+          },
+          "max_file_size": {
+            "example": 1024,
+            "type": "integer"
+          },
+          "member_check": {
+            "example": true,
+            "type": "boolean"
+          },
+          "prevent_secrets": {
+            "example": true,
+            "type": "boolean"
+          },
+          "project_id": {
+            "example": 3,
+            "format": "int64",
+            "type": "integer"
+          },
+          "reject_non_dco_commits": {
+            "example": true,
+            "type": "boolean"
+          },
+          "reject_unsigned_commits": {
+            "example": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesProjectStatistics": {
+        "properties": {
+          "commit_count": {
+            "example": 37,
+            "type": "integer"
+          },
+          "container_registry_size": {
+            "example": 0,
+            "type": "integer"
+          },
+          "job_artifacts_size": {
+            "example": 0,
+            "type": "integer"
+          },
+          "lfs_objects_size": {
+            "example": 0,
+            "type": "integer"
+          },
+          "packages_size": {
+            "example": 0,
+            "type": "integer"
+          },
+          "pipeline_artifacts_size": {
+            "example": 0,
+            "type": "integer"
+          },
+          "repository_size": {
+            "example": 1038090,
+            "type": "integer"
+          },
+          "snippets_size": {
+            "example": 0,
+            "type": "integer"
+          },
+          "storage_size": {
+            "example": 1038090,
+            "type": "integer"
+          },
+          "uploads_size": {
+            "example": 0,
+            "type": "integer"
+          },
+          "wiki_size": {
+            "example": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesProtectedBranch": {
+        "properties": {
+          "allow_force_push": {
+            "type": "boolean"
+          },
+          "code_owner_approval_required": {
+            "type": "boolean"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "inherited": {
+            "type": "boolean"
+          },
+          "merge_access_levels": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesProtectedRefAccess"
+            },
+            "type": "array"
+          },
+          "name": {
+            "example": "main",
+            "type": "string"
+          },
+          "push_access_levels": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesProtectedRefAccess"
+            },
+            "type": "array"
+          },
+          "unprotect_access_levels": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesProtectedRefAccess"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesProtectedRefAccess": {
+        "properties": {
+          "access_level": {
+            "example": 40,
+            "type": "integer"
+          },
+          "access_level_description": {
+            "example": "Maintainers",
+            "type": "string"
+          },
+          "deploy_key_id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "group_id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "member_role_id": {
+            "example": 42,
+            "format": "int64",
+            "type": "integer"
+          },
+          "member_role_name": {
+            "example": "Lead Developer",
+            "type": "string"
+          },
+          "user_id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesRelease": {
+        "properties": {
+          "_links": {
+            "properties": {
+              "closed_issues_url": {
+                "type": "string"
+              },
+              "closed_merge_requests_url": {
+                "type": "string"
+              },
+              "edit_url": {
+                "type": "string"
+              },
+              "merged_merge_requests_url": {
+                "type": "string"
+              },
+              "opened_issues_url": {
+                "type": "string"
+              },
+              "opened_merge_requests_url": {
+                "type": "string"
+              },
+              "self": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "assets": {
+            "properties": {
+              "count": {
+                "example": 2,
+                "type": "integer"
+              },
+              "links": {
+                "$ref": "#/components/schemas/APIEntitiesReleasesLink"
+              },
+              "sources": {
+                "$ref": "#/components/schemas/APIEntitiesReleasesSource"
+              }
+            },
+            "type": "object"
+          },
+          "author": {
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+          },
+          "commit": {
+            "$ref": "#/components/schemas/APIEntitiesCommit"
+          },
+          "commit_path": {
+            "example": "/root/app/commit/588440f66559714280628a4f9799f0c4eb880a4a",
+            "type": "string"
+          },
+          "created_at": {
+            "example": "2019-01-03T01:56:19.539Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "description": {
+            "example": "Finally released v1.0",
+            "type": "string"
+          },
+          "description_html": {
+            "type": "string"
+          },
+          "evidences": {
+            "$ref": "#/components/schemas/APIEntitiesReleasesEvidence"
+          },
+          "milestones": {
+            "$ref": "#/components/schemas/APIEntitiesMilestoneWithStats"
+          },
+          "name": {
+            "example": "Release v1.0",
+            "type": "string"
+          },
+          "released_at": {
+            "example": "2019-01-03T01:56:19.539Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "tag_name": {
+            "example": "v1.0",
+            "type": "string"
+          },
+          "tag_path": {
+            "example": "/root/app/-/tags/v1.0",
+            "type": "string"
+          },
+          "upcoming_release": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesReleasesEvidence": {
+        "properties": {
+          "collected_at": {
+            "example": "2019-01-03T01:56:19.539Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "filepath": {
+            "example": "https://gitlab.example.com/root/app/-/releases/v1.0/evidence.json",
+            "type": "string"
+          },
+          "sha": {
+            "example": "760d6cdfb0879c3ffedec13af470e0f71cf52c6cde4d",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesReleasesLink": {
+        "properties": {
+          "direct_asset_url": {
+            "example": "https://gitlab.example.com/root/app/-/releases/v1.0/downloads/app-v1.0.dmg",
+            "type": "string"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "link_type": {
+            "example": "other",
+            "type": "string"
+          },
+          "name": {
+            "example": "app-v1.0.dmg",
+            "type": "string"
+          },
+          "url": {
+            "example": "https://gitlab.example.com/root/app/-/jobs/688/artifacts/raw/bin/app-v1.0.dmg",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesReleasesSource": {
+        "properties": {
+          "format": {
+            "example": "zip",
+            "type": "string"
+          },
+          "url": {
+            "example": "https://gitlab.example.com/root/app/-/archive/v1.0/app-v1.0.zip",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesSamlGroupLink": {
+        "properties": {
+          "access_level": {
+            "example": 40,
+            "type": "integer"
+          },
+          "member_role_id": {
+            "example": 12,
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "example": "saml-group-1",
+            "type": "string"
+          },
+          "provider": {
+            "example": "saml",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesScimIdentity": {
+        "properties": {
+          "active": {
+            "type": "string"
+          },
+          "extern_uid": {
+            "type": "string"
+          },
+          "group_id": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesTaskCompletionStatus": {
+        "properties": {
+          "completed_count": {
+            "example": 3,
+            "type": "integer"
+          },
+          "count": {
+            "example": 5,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesUser": {
+        "properties": {
+          "avatar_path": {
+            "example": "/user/avatar/28/The-Big-Lebowski-400-400.png",
+            "type": "string"
+          },
+          "avatar_url": {
+            "example": "https://gravatar.com/avatar/1",
+            "type": "string"
+          },
+          "bio": {
+            "type": "string"
+          },
+          "bot": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "custom_attributes": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+            },
+            "type": "array"
+          },
+          "discord": {
+            "type": "string"
+          },
+          "followers": {
+            "type": "string"
+          },
+          "following": {
+            "type": "string"
+          },
+          "github": {
+            "type": "string"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "is_followed": {
+            "type": "string"
+          },
+          "job_title": {
+            "type": "string"
+          },
+          "linkedin": {
+            "type": "string"
+          },
+          "local_time": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "name": {
+            "example": "Administrator",
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "pronouns": {
+            "type": "string"
+          },
+          "public_email": {
+            "example": "john@example.com",
+            "type": "string"
+          },
+          "state": {
+            "example": "active",
+            "type": "string"
+          },
+          "twitter": {
+            "type": "string"
+          },
+          "username": {
+            "example": "admin",
+            "type": "string"
+          },
+          "web_url": {
+            "example": "https://gitlab.example.com/root",
+            "type": "string"
+          },
+          "website_url": {
+            "type": "string"
+          },
+          "work_information": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "APIEntitiesUserBasic": {
+        "properties": {
+          "avatar_path": {
+            "example": "/user/avatar/28/The-Big-Lebowski-400-400.png",
+            "type": "string"
+          },
+          "avatar_url": {
+            "example": "https://gravatar.com/avatar/1",
+            "type": "string"
+          },
+          "custom_attributes": {
+            "items": {
+              "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+            },
+            "type": "array"
+          },
+          "id": {
+            "example": 1,
+            "format": "int64",
+            "type": "integer"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "name": {
+            "example": "Administrator",
+            "type": "string"
+          },
+          "public_email": {
+            "example": "john@example.com",
+            "type": "string"
+          },
+          "state": {
+            "example": "active",
+            "type": "string"
+          },
+          "username": {
+            "example": "admin",
+            "type": "string"
+          },
+          "web_url": {
+            "example": "https://gitlab.example.com/root",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "in": "header",
+        "name": "PRIVATE-TOKEN",
+        "type": "apiKey"
+      },
+      "http": {
+        "scheme": "bearer",
+        "type": "http"
+      },
+      "oauth2": {
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://gitlab.com/oauth/authorize",
+            "refreshUrl": "https://gitlab.com/oauth/token",
+            "scopes": {
+              "api": "Grants complete read/write access to the API, including all groups and projects, the container registry, the dependency proxy, and the package registry.",
+              "create_runner": "Grants create access to the runners.",
+              "k8s_proxy": "Grants permission to perform Kubernetes API calls using the agent for Kubernetes.",
+              "manage_runner": "Grants access to manage the runners.",
+              "mcp": "Grants read-write access to remote Model Context Protocol (MCP) server for tools execution.",
+              "mcp_orbit": "Grants access to the Orbit Knowledge Graph MCP server for graph queries and schema retrieval.",
+              "read_api": "Grants read access to the API, including all groups and projects, the container registry, and the package registry.",
+              "read_user": "Grants read-only access to your profile through the /user API endpoint, which includes username, public email, and full name. Also grants access to read-only API endpoints under /users.",
+              "self_rotate": "Grants permission for token to rotate itself."
+            },
+            "tokenUrl": "https://gitlab.com/oauth/token"
+          }
+        },
+        "type": "oauth2"
+      }
+    }
+  },
+  "info": {
+    "description": "GitLab REST API used to interact with a GitLab installation.",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://gitlab.com/gitlab-org/gitlab/-/blob/master/LICENSE",
+      "x-gitlab-description": "The license applies to the OpenAPI specification document itself. For terms governing use of the GitLab API, see the termsOfService field."
+    },
+    "termsOfService": "https://handbook.gitlab.com/handbook/legal/api-terms/",
+    "title": "GitLab REST API",
+    "version": "19.6"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v4/groups/{id}": {
+      "get": {
+        "description": "Retrieves a specified group by ID or path.",
+        "operationId": "getApiV4GroupsId",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the group.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "If `true`, includes [custom attributes](https://docs.gitlab.com/api/custom_attributes/) in the response. Administrators only.",
+            "in": "query",
+            "name": "with_custom_attributes",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Filter by [custom attributes](https://docs.gitlab.com/api/custom_attributes/) that match all of the specified key and value pairs. Administrators only.",
+            "in": "query",
+            "name": "custom_attributes",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "object"
+            }
+          },
+          {
+            "description": "If `true`, includes details of the projects that belong to the group. Deprecated and [scheduled for removal in API v5](https://gitlab.com/gitlab-org/gitlab/-/issues/213797). To list the projects in a group, use the List all projects in a group operation instead.",
+            "in": "query",
+            "name": "with_projects",
+            "required": false,
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIEntitiesGroupDetail"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "Retrieve a group",
+        "tags": [
+          "Groups"
+        ]
+      }
+    },
+    "/api/v4/groups/{id}/members/all": {
+      "get": {
+        "description": "Lists all members of a specified group viewable by the authenticated user. Also returns inherited members from ancestor groups or invited groups. If a user is a member of this group and one or more ancestor groups, only returns the highest `access_level`. Members from an invited group are returned if the invited group is public, the requester is a member of an invited group, or the requester is a member of the shared group or project.",
+        "operationId": "getApiV4GroupsIdMembersAll",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the group.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter results by name, email, or username. Use partial values to widen the scope of the query.",
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter results by the given user IDs.",
+            "explode": false,
+            "in": "query",
+            "name": "user_ids",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "integer"
+              },
+              "nullable": true,
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "If `true`, shows seat information for members.",
+            "in": "query",
+            "name": "show_seat_info",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Filter results by member state. Premium and Ultimate only.",
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "enum": [
+                "awaiting",
+                "active"
+              ],
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number of results to retrieve.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to list per page.",
+            "example": 20,
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/APIEntitiesMember"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "List all members of a group",
+        "tags": [
+          "Members"
+        ]
+      }
+    },
+    "/api/v4/groups/{id}/projects": {
+      "get": {
+        "description": "Lists all projects in a specified group accessible to the authenticated user. Unauthenticated requests return only public projects with a limited subset of attributes.",
+        "operationId": "getApiV4GroupsIdProjects",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the group.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "If `true`, returns active projects. If `false`, returns projects that are archived or marked for deletion. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/218053) in GitLab 18.8.",
+            "in": "query",
+            "name": "active",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If `true`, returns only archived groups or projects.",
+            "in": "query",
+            "name": "archived",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return groups with the specified visibility.",
+            "in": "query",
+            "name": "visibility",
+            "required": false,
+            "schema": {
+              "enum": [
+                "private",
+                "internal",
+                "public"
+              ],
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return the list of authorized projects matching the search criteria.",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort results by the specified field.",
+            "in": "query",
+            "name": "order_by",
+            "required": false,
+            "schema": {
+              "default": "created_at",
+              "enum": [
+                "id",
+                "name",
+                "path",
+                "created_at",
+                "updated_at",
+                "last_activity_at",
+                "similarity",
+                "star_count"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort results in ascending or descending order.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "If `true`, returns only limited fields for each project. Without authentication, only limited fields are returned regardless of this setting.",
+            "in": "query",
+            "name": "simple",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If `true`, returns only groups explicitly owned by the current user.",
+            "in": "query",
+            "name": "owned",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If `true`, returns only projects starred by the current user.",
+            "in": "query",
+            "name": "starred",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If `true`, returns only projects that have the issues feature enabled.",
+            "in": "query",
+            "name": "with_issues_enabled",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If `true`, returns only projects that have the merge requests feature enabled.",
+            "in": "query",
+            "name": "with_merge_requests_enabled",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If `true`, includes projects shared with the group.",
+            "in": "query",
+            "name": "with_shared",
+            "required": false,
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If `true`, includes projects in subgroups of this group.",
+            "in": "query",
+            "name": "include_subgroups",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If `true`, includes projects in the ancestors of this group.",
+            "in": "query",
+            "name": "include_ancestor_groups",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return projects where the current user has at least the specified access level. For a list of values, see [roles](https://docs.gitlab.com/user/permissions/#default-roles).",
+            "in": "query",
+            "name": "min_access_level",
+            "required": false,
+            "schema": {
+              "enum": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                40,
+                50
+              ],
+              "nullable": true,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page number of results to retrieve.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to list per page.",
+            "example": 20,
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "If `true`, includes [custom attributes](https://docs.gitlab.com/api/custom_attributes/) in the response. Administrators only.",
+            "in": "query",
+            "name": "with_custom_attributes",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Filter by [custom attributes](https://docs.gitlab.com/api/custom_attributes/) that match all of the specified key and value pairs. Administrators only.",
+            "in": "query",
+            "name": "custom_attributes",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "object"
+            }
+          },
+          {
+            "description": "If `true`, returns only projects that have security report artifacts present in any of their builds. Ultimate only.",
+            "in": "query",
+            "name": "with_security_reports",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/APIEntitiesProject"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "List all projects in a group",
+        "tags": [
+          "Groups"
+        ]
+      }
+    },
+    "/api/v4/projects/{id}/approval_rules": {
+      "get": {
+        "description": "Lists all approval rules and any associated details for a specified project. To restrict the list of approval rules, use the `page` and `per_page` pagination parameters.",
+        "operationId": "getApiV4ProjectsIdApprovalRules",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Page number of results to retrieve.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to list per page.",
+            "example": 20,
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIEntitiesProjectApprovalRule"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "List all approval rules for a project",
+        "tags": [
+          "Approval rules"
+        ],
+        "x-gitlab-tier": "premium"
+      }
+    },
+    "/api/v4/projects/{id}/approvals": {
+      "get": {
+        "description": "Retrieves the approval configuration for a project.",
+        "operationId": "getApiV4ProjectsIdApprovals",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIEntitiesApprovalSettings"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "Retrieve approval configuration for a project",
+        "tags": [
+          "Project approvals"
+        ],
+        "x-gitlab-tier": "premium"
+      }
+    },
+    "/api/v4/projects/{id}/environments": {
+      "get": {
+        "description": "Lists all environments for a specified project.",
+        "operationId": "getApiV4ProjectsIdEnvironments",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Page number of results to retrieve.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to list per page.",
+            "example": 20,
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return the environment with this name. Mutually exclusive with `search`.",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return list of environments matching the search criteria. Must be at least 3 characters. Mutually exclusive with `name`.",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter environments by state. If omitted, returns all environments.",
+            "in": "query",
+            "name": "states",
+            "required": false,
+            "schema": {
+              "enum": [
+                "stopped",
+                "stopping",
+                "available"
+              ],
+              "nullable": true,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/APIEntitiesEnvironment"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "summary": "List all environments",
+        "tags": [
+          "Environments"
+        ]
+      }
+    },
+    "/api/v4/projects/{id}/merge_requests": {
+      "get": {
+        "description": "Lists all project merge requests.",
+        "operationId": "getApiV4ProjectsIdMergeRequests",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Returns merge requests created by the given user `id`. Combine with `scope=all` or `scope=assigned_to_me`. Mutually exclusive with `author_username`.",
+            "in": "query",
+            "name": "author_id",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Returns merge requests created by the given `username`. Mutually exclusive with `author_id`.",
+            "in": "query",
+            "name": "author_username",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Returns merge requests assigned to the given user `id`. `None` returns unassigned merge requests. `Any` returns merge requests with an assignee. Mutually exclusive with `assignee_username`.",
+            "in": "query",
+            "name": "assignee_id",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "nullable": true,
+                  "type": "integer"
+                },
+                {
+                  "nullable": true,
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Returns merge requests created by the given `username`. Mutually exclusive with `assignee_id`.",
+            "in": "query",
+            "name": "assignee_username",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "nullable": true,
+              "type": "array"
+            }
+          },
+          {
+            "description": "Returns merge requests which have the user as a reviewer with the given `username`. `None` returns merge requests with no reviewers. `Any` returns merge requests with any reviewer. Introduced in GitLab 13.8. Mutually exclusive with `reviewer_id`.",
+            "in": "query",
+            "name": "reviewer_username",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Returns merge requests matching a comma-separated list of labels. `None` lists all merge requests with no labels. `Any` lists all merge requests with at least one label. Predefined names are case-insensitive.",
+            "explode": false,
+            "in": "query",
+            "name": "labels",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "nullable": true,
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Returns merge requests for a specific milestone. `None` returns merge requests with no milestone. `Any` returns merge requests that have an assigned milestone.",
+            "in": "query",
+            "name": "milestone",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Returns merge requests reacted by the authenticated user by the given `emoji`. `None` returns issues not given a reaction. `Any` returns issues given at least one reaction.",
+            "in": "query",
+            "name": "my_reaction_emoji",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Returns merge requests which have the user as a reviewer with the given user `id`. `None` returns merge requests with no reviewers. `Any` returns merge requests with any reviewer. Mutually exclusive with `reviewer_username`.",
+            "in": "query",
+            "name": "reviewer_id",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "nullable": true,
+                  "type": "integer"
+                },
+                {
+                  "nullable": true,
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Filter merge requests by state.",
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "enum": [
+                "opened",
+                "closed",
+                "locked",
+                "merged",
+                "all"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Returns merge requests ordered by `created_at`, `label_priority`, `milestone_due`, `popularity`, `priority`, `title`, `updated_at` or `merged_at` fields. Introduced in GitLab 14.8.",
+            "in": "query",
+            "name": "order_by",
+            "required": false,
+            "schema": {
+              "default": "created_at",
+              "enum": [
+                "created_at",
+                "label_priority",
+                "milestone_due",
+                "popularity",
+                "priority",
+                "title",
+                "updated_at",
+                "merged_at"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort results in ascending or descending order.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "If `true`, the response returns more details for each label in the labels field: `name`, `color`, `description`, `description_html`, `text_color`.",
+            "in": "query",
+            "name": "with_labels_details",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If `true`, this projection requests (but does not guarantee) an asynchronous recalculation of the `merge_status` field. Enable the `restrict_merge_status_recheck` [feature flag](https://docs.gitlab.com/administration/feature_flags/) to ignore this attribute when requested by users without the Developer, Maintainer, or Owner role.",
+            "in": "query",
+            "name": "with_merge_status_recheck",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return merge requests created on or after the specified time.",
+            "example": "2019-03-15T08:00:00Z",
+            "in": "query",
+            "name": "created_after",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests created on or before the specified time.",
+            "example": "2019-03-15T08:00:00Z",
+            "in": "query",
+            "name": "created_before",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests updated on or after the specified time.",
+            "example": "2019-03-15T08:00:00Z",
+            "in": "query",
+            "name": "updated_after",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests updated on or before the specified time.",
+            "example": "2019-03-15T08:00:00Z",
+            "in": "query",
+            "name": "updated_before",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests merged on or after the specified time.",
+            "example": "2019-03-15T08:00:00Z",
+            "in": "query",
+            "name": "merged_after",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests merged on or before the specified time.",
+            "example": "2019-03-15T08:00:00Z",
+            "in": "query",
+            "name": "merged_before",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "If `simple`, returns the `iid`, URL, title, description, and basic state of merge request.",
+            "in": "query",
+            "name": "view",
+            "required": false,
+            "schema": {
+              "enum": [
+                "simple"
+              ],
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests for the given scope. `reviews_for_me` returns merge requests where the current user is assigned as a reviewer.",
+            "in": "query",
+            "name": "scope",
+            "required": false,
+            "schema": {
+              "enum": [
+                "created-by-me",
+                "assigned-to-me",
+                "created_by_me",
+                "assigned_to_me",
+                "reviews_for_me",
+                "all"
+              ],
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests with the given source branch.",
+            "in": "query",
+            "name": "source_branch",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests with the given source project ID.",
+            "in": "query",
+            "name": "source_project_id",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return merge requests with the given target branch.",
+            "in": "query",
+            "name": "target_branch",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Search merge requests against their `title` and `description`. Combine with the `in` attribute.",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Modify the scope of the `search` attribute to `title`, `description`, or `title,description`. If omitted, defaults to `title,description`.",
+            "example": "title,description",
+            "in": "query",
+            "name": "in",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter merge requests by their `wip` status. `yes` returns only draft merge requests, `no` returns non-draft merge requests. [Deprecated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/234098) in GitLab 19.0. Use `draft` instead. Mutually exclusive with `draft`.",
+            "in": "query",
+            "name": "wip",
+            "required": false,
+            "schema": {
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "If `true`, returns only draft merge requests. If `false`, returns only non-draft merge requests. Mutually exclusive with `wip`.",
+            "in": "query",
+            "name": "draft",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return merge requests that do not match the parameters supplied. Accepts: `labels`, `milestone`, `author_id`, `author_username`, `assignee_id`, `assignee_username`, `reviewer_id`, `reviewer_username`, `my_reaction_emoji`.",
+            "in": "query",
+            "name": "not",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "object"
+            }
+          },
+          {
+            "description": "`<Negated>` Returns merge requests created by the given user `id`. Combine with `scope=all` or `scope=assigned_to_me`. Mutually exclusive with `not[author_username]`.",
+            "in": "query",
+            "name": "not[author_id]",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "`<Negated>` Returns merge requests created by the given `username`. Mutually exclusive with `not[author_id]`.",
+            "in": "query",
+            "name": "not[author_username]",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "`<Negated>` Returns merge requests assigned to the given user `id`. `None` returns unassigned merge requests. `Any` returns merge requests with an assignee. Mutually exclusive with `not[assignee_username]`.",
+            "in": "query",
+            "name": "not[assignee_id]",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "nullable": true,
+                  "type": "integer"
+                },
+                {
+                  "nullable": true,
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "description": "`<Negated>` Returns merge requests created by the given `username`. Mutually exclusive with `not[assignee_id]`.",
+            "in": "query",
+            "name": "not[assignee_username]",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "nullable": true,
+              "type": "array"
+            }
+          },
+          {
+            "description": "`<Negated>` Returns merge requests which have the user as a reviewer with the given `username`. `None` returns merge requests with no reviewers. `Any` returns merge requests with any reviewer. Introduced in GitLab 13.8. Mutually exclusive with `not[reviewer_id]`.",
+            "in": "query",
+            "name": "not[reviewer_username]",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "`<Negated>` Returns merge requests matching a comma-separated list of labels. `None` lists all merge requests with no labels. `Any` lists all merge requests with at least one label. Predefined names are case-insensitive.",
+            "in": "query",
+            "name": "not[labels]",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "nullable": true,
+              "type": "array"
+            }
+          },
+          {
+            "description": "`<Negated>` Returns merge requests for a specific milestone. `None` returns merge requests with no milestone. `Any` returns merge requests that have an assigned milestone.",
+            "in": "query",
+            "name": "not[milestone]",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "`<Negated>` Returns merge requests reacted by the authenticated user by the given `emoji`. `None` returns issues not given a reaction. `Any` returns issues given at least one reaction.",
+            "in": "query",
+            "name": "not[my_reaction_emoji]",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "`<Negated>` Returns merge requests which have the user as a reviewer with the given user `id`. `None` returns merge requests with no reviewers. `Any` returns merge requests with any reviewer. Mutually exclusive with `not[reviewer_username]`.",
+            "in": "query",
+            "name": "not[reviewer_id]",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return merge requests deployed before the specified time.",
+            "example": "2019-03-15T08:00:00Z",
+            "in": "query",
+            "name": "deployed_before",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests deployed after the specified time.",
+            "example": "2019-03-15T08:00:00Z",
+            "in": "query",
+            "name": "deployed_after",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests deployed to the given environment.",
+            "example": "production",
+            "in": "query",
+            "name": "environment",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Returns merge requests which have been merged by the user with the given user `id`. Mutually exclusive with `merge_user_username`.",
+            "in": "query",
+            "name": "merge_user_id",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Returns merge requests which have been merged by the user with the given `username`. Mutually exclusive with `merge_user_id`.",
+            "in": "query",
+            "name": "merge_user_username",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return merge requests that have all specified users as eligible approvers according to the approval rules. `None` returns merge requests with no eligible approvers, and `Any` returns merge requests with at least one eligible approver. Premium and Ultimate only.",
+            "in": "query",
+            "name": "approver_ids",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "nullable": true,
+                  "type": "array"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Return merge requests approved by all the users with the given `id`, up to 5 users. `None` returns merge requests with no approvals, and `Any` returns merge requests with an approval. Mutually exclusive with `approved_by_usernames`.",
+            "in": "query",
+            "name": "approved_by_ids",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "nullable": true,
+                  "type": "array"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Return merge requests approved by all the users with the given `username`, up to 5 users. `None` returns merge requests with no approvals, and `Any` returns merge requests with an approval. Mutually exclusive with `approved_by_ids`.",
+            "in": "query",
+            "name": "approved_by_usernames",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "nullable": true,
+                  "type": "array"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Page number of results to retrieve.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to list per page.",
+            "example": 20,
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return merge requests matching the provided internal IDs.",
+            "explode": false,
+            "in": "query",
+            "name": "iids",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "integer"
+              },
+              "nullable": true,
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/APIEntitiesMergeRequestBasic"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          }
+        },
+        "summary": "List all project merge requests",
+        "tags": [
+          "Merge requests"
+        ]
+      }
+    },
+    "/api/v4/projects/{id}/merge_requests/{merge_request_iid}/approval_state": {
+      "get": {
+        "description": "Retrieves approval details for a specified merge request. If a user has modified the approval rules for the merge request, the response includes `approval_rules_overwritten`.",
+        "operationId": "getApiV4ProjectsIdMergeRequestsMergeRequestIidApprovalState",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Internal ID of the merge request.",
+            "in": "path",
+            "name": "merge_request_iid",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIEntitiesMergeRequestApprovalState"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "Retrieve approval details for a merge request",
+        "tags": [
+          "Merge request approvals"
+        ],
+        "x-gitlab-tier": "premium"
+      }
+    },
+    "/api/v4/projects/{id}/pipelines": {
+      "get": {
+        "description": "Lists all pipelines in a project. By default, child pipelines are not included in the results. To return child pipelines, set `source` to `parent_pipeline`.",
+        "operationId": "getApiV4ProjectsIdPipelines",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "example": "11",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number of results to retrieve.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to list per page.",
+            "example": 20,
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return pipelines in the specified scope.",
+            "example": "pending",
+            "in": "query",
+            "name": "scope",
+            "required": false,
+            "schema": {
+              "enum": [
+                "running",
+                "pending",
+                "finished",
+                "branches",
+                "tags"
+              ],
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return pipelines with the specified status.",
+            "example": "pending",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "created",
+                "waiting_for_resource",
+                "preparing",
+                "waiting_for_callback",
+                "pending",
+                "running",
+                "success",
+                "failed",
+                "canceling",
+                "canceled",
+                "skipped",
+                "manual",
+                "scheduled"
+              ],
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return pipelines for the specified branch or tag.",
+            "example": "develop",
+            "in": "query",
+            "name": "ref",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return pipelines for the specified commit SHA.",
+            "example": "a91957a858320c0e17f3a0eca7cfacbff50ea29a",
+            "in": "query",
+            "name": "sha",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "If `true`, returns only pipelines with invalid configurations.",
+            "example": false,
+            "in": "query",
+            "name": "yaml_errors",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return pipelines triggered by the specified username.",
+            "example": "root",
+            "in": "query",
+            "name": "username",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return pipelines updated on or before the specified time.",
+            "example": "2015-12-24T15:51:21.880Z",
+            "in": "query",
+            "name": "updated_before",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return pipelines updated on or after the specified time.",
+            "example": "2015-12-24T15:51:21.880Z",
+            "in": "query",
+            "name": "updated_after",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return pipelines created before the specified time.",
+            "example": "2015-12-24T15:51:21.880Z",
+            "in": "query",
+            "name": "created_before",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return pipelines created after the specified time.",
+            "example": "2015-12-24T15:51:21.880Z",
+            "in": "query",
+            "name": "created_after",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort results by the specified field.",
+            "example": "status",
+            "in": "query",
+            "name": "order_by",
+            "required": false,
+            "schema": {
+              "default": "id",
+              "enum": [
+                "id",
+                "status",
+                "ref",
+                "updated_at",
+                "user_id"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort results in ascending or descending order.",
+            "example": "asc",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "The source of pipelines",
+            "example": "push",
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "enum": [
+                "unknown",
+                "push",
+                "web",
+                "trigger",
+                "schedule",
+                "api",
+                "external",
+                "pipeline",
+                "chat",
+                "webide",
+                "merge_request_event",
+                "external_pull_request_event",
+                "parent_pipeline",
+                "ondemand_dast_scan",
+                "ondemand_dast_validation",
+                "security_orchestration_policy",
+                "container_registry_push",
+                "duo_workflow",
+                "pipeline_execution_policy_schedule",
+                "dependency_management_security_update"
+              ],
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return pipelines with the specified name.",
+            "example": "Build pipeline",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/APIEntitiesCiPipelineBasic"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "List all project pipelines",
+        "tags": [
+          "Pipelines"
+        ]
+      }
+    },
+    "/api/v4/projects/{id}/protected_branches": {
+      "get": {
+        "description": "Lists all protected branches for a specified project.",
+        "operationId": "getApiV4ProjectsIdProtectedBranches",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "example": "gitlab-org/gitlab",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Page number of results to retrieve.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to list per page.",
+            "example": 20,
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Name or part of the name of protected branches to search for.",
+            "example": "mai",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/APIEntitiesProtectedBranch"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "401 Unauthorized"
+          },
+          "404": {
+            "description": "404 Project Not Found"
+          }
+        },
+        "summary": "List all protected branches",
+        "tags": [
+          "Protected branches"
+        ]
+      }
+    },
+    "/api/v4/projects/{id}/push_rule": {
+      "get": {
+        "description": "Retrieves the push rules of a specified project.",
+        "operationId": "getApiV4ProjectsIdPushRule",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIEntitiesProjectPushRule"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "summary": "Retrieve the push rules of a project",
+        "tags": [
+          "Push rules"
+        ],
+        "x-gitlab-tier": "premium"
+      }
+    },
+    "/api/v4/projects/{id}/releases": {
+      "get": {
+        "description": "Lists all releases for a specified project. Sorted by `released_at`.",
+        "operationId": "getApiV4ProjectsIdReleases",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Page number of results to retrieve.",
+            "example": 1,
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items to list per page.",
+            "example": 20,
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Sort results by the specified field.",
+            "in": "query",
+            "name": "order_by",
+            "required": false,
+            "schema": {
+              "default": "released_at",
+              "enum": [
+                "released_at",
+                "created_at"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort results in ascending or descending order.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "If `true`, the response includes HTML-rendered Markdown of the release description.",
+            "in": "query",
+            "name": "include_html_description",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return releases updated on or before the specified time.",
+            "in": "query",
+            "name": "updated_before",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return releases updated on or after the specified time.",
+            "in": "query",
+            "name": "updated_after",
+            "required": false,
+            "schema": {
+              "format": "date-time",
+              "nullable": true,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/APIEntitiesRelease"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "List all releases in a project",
+        "tags": [
+          "Releases"
+        ]
+      }
+    },
+    "/api/v4/projects/{id}/repository/files/{file_path}": {
+      "get": {
+        "description": "Retrieves information about a specified file in a repository. This includes information like the name, size, and the file contents. File content is Base64 encoded.",
+        "operationId": "getApiV4ProjectsIdRepositoryFilesFilePath",
+        "parameters": [
+          {
+            "description": "ID or URL-encoded path of the project.",
+            "example": "gitlab-org/gitlab",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "URL-encoded full path to the file, for example `lib%2Fclass%2Erb`.",
+            "example": "lib%2Fclass%2Erb",
+            "in": "path",
+            "name": "file_path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Commit SHA or name of a repository branch or tag.",
+            "example": "main",
+            "in": "query",
+            "name": "ref",
+            "required": true,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "summary": "Retrieve a file from a repository",
+        "tags": [
+          "Files"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "http": []
+    },
+    {
+      "oauth2": []
+    },
+    {
+      "apiKey": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "GitLab REST API",
+      "url": "https://{hostname}",
+      "variables": {
+        "hostname": {
+          "default": "gitlab.com",
+          "description": "Your GitLab instance hostname"
+        }
+      }
+    }
+  ]
+}

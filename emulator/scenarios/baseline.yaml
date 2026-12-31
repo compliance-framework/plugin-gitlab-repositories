@@ -1,0 +1,144 @@
+# What the emulator holds when it starts, in the form that GitLab's API has it. It is made up: nothing here comes from a real
+# account. example-group has app, in which everything is set up, docs, in which most features are turned off, two libraries
+# with nothing in them, and an archived project. Pipelines count from now, because the plugin asks for the last days.
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: baseline, description: "A group with a busy project, a quiet one, two empty ones and an archived one" }
+clock: "2026-01-15T12:00:00Z"
+state:
+  group:
+    - object: { id: 100, name: example-group, path: example-group, full_name: example-group, full_path: example-group, description: "", visibility: private, web_url: "https://gitlab.com/groups/example-group" }
+  member:
+    - parent: example-group
+      object: { id: 11, username: ada, name: Ada, state: active, avatar_url: "https://gitlab.com/uploads/ada.png", web_url: "https://gitlab.com/ada", created_at: "2025-01-10T09:00:00Z", expires_at: "2027-01-01" }
+    - parent: example-group
+      repeat: 2
+      object: { id: { $id: "member-{{n}}" }, username: "dev-{{n}}", name: "Developer {{n}}", state: active, avatar_url: "https://gitlab.com/uploads/dev.png", web_url: "https://gitlab.com/dev-{{n}}", created_at: "2025-02-10T09:00:00Z", expires_at: "2027-01-01" }
+  project:
+    - parent: example-group
+      object: 
+        id: 201
+        name: App
+        name_with_namespace: example-group / App
+        path: app
+        path_with_namespace: example-group/app
+        description: ""
+        created_at: "2025-03-01T09:00:00.000Z"
+        default_branch: main
+        web_url: "https://gitlab.com/example-group/app"
+        visibility: private
+        archived: false
+        ci_config_path: ""
+        repository_access_level: enabled
+        merge_requests_access_level: enabled
+        builds_access_level: enabled
+        releases_access_level: enabled
+        environments_access_level: enabled
+    - parent: example-group
+      object:
+        id: 202
+        name: Docs
+        name_with_namespace: example-group / Docs
+        path: docs
+        path_with_namespace: example-group/docs
+        description: ""
+        created_at: "2025-03-02T09:00:00.000Z"
+        default_branch: main
+        web_url: "https://gitlab.com/example-group/docs"
+        visibility: private
+        archived: false
+        ci_config_path: ""
+        repository_access_level: enabled
+        merge_requests_access_level: disabled
+        builds_access_level: disabled
+        releases_access_level: disabled
+        environments_access_level: disabled
+    - parent: example-group
+      repeat: 2
+      object:
+        id: { $id: "library-{{n}}" }
+        name: "Library {{n}}"
+        name_with_namespace: "example-group / Library {{n}}"
+        path: "library-{{n}}"
+        path_with_namespace: "example-group/library-{{n}}"
+        description: ""
+        created_at: "2025-03-03T09:00:00.000Z"
+        default_branch: main
+        web_url: "https://gitlab.com/example-group/library-{{n}}"
+        visibility: private
+        archived: false
+        ci_config_path: ""
+        repository_access_level: enabled
+        merge_requests_access_level: enabled
+        builds_access_level: enabled
+        releases_access_level: enabled
+        environments_access_level: enabled
+    - parent: example-group
+      object: { id: 203, name: Old, name_with_namespace: example-group / Old, path: old, path_with_namespace: example-group/old, created_at: "2024-03-01T09:00:00.000Z", default_branch: main, web_url: "https://gitlab.com/example-group/old", visibility: private, archived: true }
+  protected_branch:
+    - parent: example-group/app
+      object: 
+        id: 301
+        name: main
+        allow_force_push: false
+        code_owner_approval_required: true
+        push_access_levels: [{ id: 1, access_level: 0, access_level_description: No one }]
+        merge_access_levels: [{ id: 2, access_level: 40, access_level_description: Maintainers }]
+        unprotect_access_levels: []
+    - parent: example-group/app
+      repeat: 2
+      object:
+        id: { $id: "branch-{{n}}" }
+        name: "release-{{n}}"
+        allow_force_push: false
+        code_owner_approval_required: false
+        push_access_levels: [{ id: 3, access_level: 40, access_level_description: Maintainers }]
+        merge_access_levels: [{ id: 4, access_level: 40, access_level_description: Maintainers }]
+        unprotect_access_levels: []
+  approval_settings:
+    - parent: example-group/app
+      object: { of: app, reset_approvals_on_push: true, selective_code_owner_removals: false, disable_overriding_approvers_per_merge_request: true, merge_requests_author_approval: false, merge_requests_disable_committers_approval: true, require_reauthentication_to_approve: false }
+  approval_rule:
+    - parent: example-group/app
+      object: { id: 401, name: security, rule_type: regular, eligible_approvers: [{ id: 11, username: ada, name: Ada, state: active }], approvals_required: 1, users: [{ id: 11, username: ada, name: Ada, state: active }], groups: [], applies_to_all_protected_branches: false, contains_hidden_groups: false }
+    - parent: example-group/app
+      repeat: 2
+      object: { id: { $id: "rule-{{n}}" }, name: "team-{{n}}", rule_type: regular, eligible_approvers: [], approvals_required: 1, users: [], groups: [], applies_to_all_protected_branches: true, contains_hidden_groups: false }
+  pipeline:
+    - parent: example-group/app
+      object: { id: 501, iid: 1, project_id: 201, sha: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, ref: main, status: success, source: push, created_at: { $ago: 25h }, updated_at: { $ago: 24h }, web_url: "https://gitlab.com/example-group/app/-/pipelines/501" }
+    # Older than the 90 days that the plugin looks back.
+    - parent: example-group/app
+      object: { id: 499, iid: 0, project_id: 201, sha: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, ref: main, status: failed, source: push, created_at: { $ago: 4800h }, updated_at: { $ago: 4799h }, web_url: "https://gitlab.com/example-group/app/-/pipelines/499" }
+    - parent: example-group/app
+      repeat: 2
+      object: { id: { $id: "pipeline-{{n}}" }, iid: { $id: "run-{{n}}" }, project_id: 201, sha: "cccccccccccccccccccccccccccccccccccccc-{{n}}", ref: main, status: success, source: push, created_at: { $ago: 241h }, updated_at: { $ago: 240h }, web_url: "https://gitlab.com/example-group/app/-/pipelines" }
+  merge_request:
+    - parent: example-group/app
+      object: { id: 601, iid: 7, project_id: 201, title: Add a login page, description: "", state: opened, created_at: "2026-01-10T09:00:00.000Z", updated_at: "2026-01-12T09:00:00.000Z", target_branch: main, source_branch: login, draft: false, labels: [], sha: dddddddddddddddddddddddddddddddddddddddd, web_url: "https://gitlab.com/example-group/app/-/merge_requests/7" }
+    - parent: example-group/app
+      object: { id: 600, iid: 6, project_id: 201, title: Set up the project, description: "", state: merged, created_at: "2026-01-02T09:00:00.000Z", updated_at: "2026-01-03T09:00:00.000Z", target_branch: main, source_branch: setup, draft: false, labels: [], sha: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee, web_url: "https://gitlab.com/example-group/app/-/merge_requests/6" }
+    - parent: example-group/app
+      repeat: 2
+      object: { id: { $id: "mr-{{n}}" }, iid: { $id: "mr-iid-{{n}}" }, project_id: 201, title: "Change {{n}}", description: "", state: opened, created_at: "2026-01-09T09:00:00.000Z", updated_at: "2026-01-09T10:00:00.000Z", target_branch: main, source_branch: "change-{{n}}", draft: false, labels: [], sha: "ffffffffffffffffffffffffffffffffffffff-{{n}}", web_url: "https://gitlab.com/example-group/app/-/merge_requests" }
+  approval_state:
+    - parent: example-group/app/login
+      object: { of: login, approval_rules_overwritten: false, rules: [{ id: 701, name: security, rule_type: regular, eligible_approvers: [{ id: 11, username: ada, name: Ada, state: active }], approvals_required: 1, users: [], groups: [], contains_hidden_groups: false, approved_by: [{ id: 11, username: ada, name: Ada, state: active }], approved: true, code_owner: false }] }
+  release:
+    - parent: example-group/app
+      object: { tag_name: v1.1.0, name: Version 1.1.0, description: "", created_at: "2026-01-11T09:00:00.000Z", released_at: "2026-01-11T09:00:00.000Z", upcoming_release: false }
+    - parent: example-group/app
+      repeat: 2
+      object: { tag_name: "v1.0.{{n}}", name: "Version 1.0.{{n}}", description: "", created_at: "2026-01-12T09:00:00.000Z", released_at: "2025-12-0{{n}}T09:00:00.000Z", upcoming_release: false }
+  file:
+    - parent: example-group/app
+      object: { file_name: CODEOWNERS, file_path: .gitlab/CODEOWNERS, size: 7, encoding: base64, content: "KiBAYWRh", content_sha256: "0000000000000000000000000000000000000000000000000000000000000000", ref: main, blob_id: "1111111111111111111111111111111111111111", commit_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, last_commit_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, execute_filemode: false }
+  environment:
+    - parent: example-group/app
+      object: { id: 801, name: production, slug: production, external_url: "https://app.example.com", state: available, tier: production, created_at: "2025-04-01T09:00:00.000Z", updated_at: "2025-04-01T09:00:00.000Z" }
+    - parent: example-group/app
+      repeat: 2
+      object: { id: { $id: "environment-{{n}}" }, name: "review-{{n}}", slug: "review-{{n}}", external_url: "https://review-{{n}}.example.com", state: available, tier: development, created_at: "2025-04-01T09:00:00.000Z", updated_at: "2025-04-01T09:00:00.000Z" }
+  push_rule:
+    - parent: example-group/app
+      object: { of: app, id: 901, project_id: 201, created_at: "2025-04-01T09:00:00.000Z", commit_message_regex: "", commit_message_negative_regex: "", branch_name_regex: "", author_email_regex: "", file_name_regex: "", max_file_size: 0, deny_delete_tag: true, member_check: true, prevent_secrets: true, commit_committer_check: true, commit_committer_name_check: false, reject_unsigned_commits: true, reject_non_dco_commits: false }

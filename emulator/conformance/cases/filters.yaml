@@ -1,0 +1,12 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: ConformanceCases
+operations:
+  getApiV4ProjectsIdMergeRequests:
+    params: { id: example-group/app, state: opened }
+    expect: { resource: merge_request, parent: example-group/app, where: { state: opened } }
+  getApiV4ProjectsIdPipelines:
+    params: { id: example-group/app, order_by: updated_at, updated_after: "2126-01-01T00:00:00Z" }
+    expect: { resource: pipeline, parent: example-group/app, empty: true }
+  getApiV4ProjectsIdReleases:
+    params: { id: example-group/app, order_by: created_at }
+    expect: { resource: release, parent: example-group/app }

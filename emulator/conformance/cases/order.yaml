@@ -1,0 +1,9 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: ConformanceCases
+operations:
+  getApiV4ProjectsIdPipelines:
+    params: { id: example-group/app, order_by: updated_at, sort: asc }
+    expect: { resource: pipeline, parent: example-group/app }
+  getApiV4ProjectsIdReleases:
+    params: { id: example-group/app, sort: asc }
+    expect: { resource: release, parent: example-group/app }
