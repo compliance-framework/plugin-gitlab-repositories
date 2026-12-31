@@ -1,0 +1,6 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: approval-state-refused, description: "The token may read the merge requests of app, and not their approvals" }
+extends: baseline
+faults:
+  - { kind: status, op: getApiV4ProjectsIdMergeRequestsMergeRequestIidApprovalState, status: 403 }

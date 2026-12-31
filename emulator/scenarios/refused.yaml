@@ -1,0 +1,14 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: refused, description: "The token may read nothing of app but that it is there" }
+extends: baseline
+faults:
+  - { kind: status, op: getApiV4ProjectsIdProtectedBranches, status: 403, where: { id: 201 } }
+  - { kind: status, op: getApiV4ProjectsIdRepositoryFilesFilePath, status: 403, where: { id: 201 } }
+  - { kind: status, op: getApiV4ProjectsIdPushRule, status: 403, where: { id: 201 } }
+  - { kind: status, op: getApiV4ProjectsIdApprovals, status: 403, where: { id: 201 } }
+  - { kind: status, op: getApiV4ProjectsIdApprovalRules, status: 403, where: { id: 201 } }
+  - { kind: status, op: getApiV4ProjectsIdMergeRequests, status: 403, where: { id: 201 } }
+  - { kind: status, op: getApiV4ProjectsIdPipelines, status: 403, where: { id: 201 } }
+  - { kind: status, op: getApiV4ProjectsIdReleases, status: 403, where: { id: 201 } }
+  - { kind: status, op: getApiV4ProjectsIdEnvironments, status: 403, where: { id: 201 } }

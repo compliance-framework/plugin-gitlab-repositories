@@ -1,0 +1,64 @@
+# What the conformance driver makes its cases from: a valid request for each operation, and what it has to return.
+apiVersion: harness.ccf.dev/v1alpha1
+kind: ConformanceCases
+operations:
+  getApiV4GroupsId:
+    params: { id: example-group }
+    notFound: { id: no-such-group }
+    expect: { resource: group, key: example-group }
+  getApiV4GroupsIdProjects:
+    params: { id: example-group, archived: false }
+    notFound: { id: no-such-group }
+    expect: { resource: project, parent: example-group, where: { archived: false } }
+    paginate: { pageSize: 2, repeat: 5, resource: project }
+  getApiV4GroupsIdMembersAll:
+    params: { id: example-group }
+    notFound: { id: no-such-group }
+    expect: { resource: member, parent: example-group }
+    paginate: { pageSize: 2, repeat: 5, resource: member }
+  getApiV4ProjectsIdProtectedBranches:
+    params: { id: example-group/app }
+    notFound: { id: example-group/no-such-project }
+    expect: { resource: protected_branch, parent: example-group/app }
+    paginate: { pageSize: 2, repeat: 5, resource: protected_branch }
+  getApiV4ProjectsIdApprovals:
+    params: { id: example-group/app }
+    notFound: { id: example-group/no-such-project }
+    expect: { resource: approval_settings, key: example-group/app/app }
+  getApiV4ProjectsIdApprovalRules:
+    params: { id: example-group/app }
+    notFound: { id: example-group/no-such-project }
+    expect: { resource: approval_rule, parent: example-group/app }
+    paginate: { pageSize: 2, repeat: 5, resource: approval_rule }
+  getApiV4ProjectsIdPipelines:
+    params: { id: example-group/app }
+    notFound: { id: example-group/no-such-project }
+    expect: { resource: pipeline, parent: example-group/app }
+    paginate: { pageSize: 2, repeat: 5, resource: pipeline }
+  getApiV4ProjectsIdMergeRequests:
+    params: { id: example-group/app }
+    notFound: { id: example-group/no-such-project }
+    expect: { resource: merge_request, parent: example-group/app }
+    paginate: { pageSize: 2, repeat: 5, resource: merge_request }
+  getApiV4ProjectsIdMergeRequestsMergeRequestIidApprovalState:
+    params: { id: example-group/app, merge_request_iid: 7 }
+    notFound: [{ id: example-group/no-such-project }, { merge_request_iid: 999 }]
+    expect: { resource: approval_state, key: example-group/app/login/login }
+  getApiV4ProjectsIdReleases:
+    params: { id: example-group/app }
+    notFound: { id: example-group/no-such-project }
+    expect: { resource: release, parent: example-group/app }
+    paginate: { pageSize: 2, repeat: 5, resource: release }
+  getApiV4ProjectsIdRepositoryFilesFilePath:
+    params: { id: example-group/app, file_path: .gitlab/CODEOWNERS, ref: main }
+    notFound: [{ id: example-group/no-such-project }, { file_path: CODEOWNERS }, { ref: no-such-branch }]
+    expect: { resource: file, key: example-group/app/CODEOWNERS }
+  getApiV4ProjectsIdEnvironments:
+    params: { id: example-group/app }
+    notFound: { id: example-group/no-such-project }
+    expect: { resource: environment, parent: example-group/app }
+    paginate: { pageSize: 2, repeat: 5, resource: environment }
+  getApiV4ProjectsIdPushRule:
+    params: { id: example-group/app }
+    notFound: { id: example-group/no-such-project }
+    expect: { resource: push_rule, key: example-group/app/app }

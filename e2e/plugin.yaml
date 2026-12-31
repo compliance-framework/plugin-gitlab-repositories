@@ -1,0 +1,6 @@
+# How the plugin is configured to run against the emulator in emulator/.
+apiVersion: harness.ccf.dev/v1alpha1
+kind: PluginE2E
+runs:
+  - name: token
+    config: { base_url: "${EMU_URL}", token: "${EMU_KEY_PRIVATE_TOKEN}", group: example-group }

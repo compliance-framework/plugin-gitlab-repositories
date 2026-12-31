@@ -1,0 +1,6 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: ConformanceCases
+operations:
+  getApiV4GroupsIdProjects:
+    params: { id: example-group, archived: true }
+    expect: { resource: project, parent: example-group, where: { archived: true } }

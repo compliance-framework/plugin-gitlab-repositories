@@ -16,7 +16,7 @@ var defaultCodeOwnerPaths = []string{
 
 // FetchCodeOwners attempts to retrieve the CODEOWNERS file for the project.
 // It tries multiple standard locations and returns the decoded file content.
-// Returns empty string if the file cannot be found or is inaccessible.
+// Returns an empty string if the project has no such file.
 func (l *GitLabReposPlugin) FetchCodeOwners(ctx context.Context, project *gitlab.Project) (string, error) {
 	ref := project.DefaultBranch
 	if ref == "" {
@@ -25,14 +25,11 @@ func (l *GitLabReposPlugin) FetchCodeOwners(ctx context.Context, project *gitlab
 
 	for _, path := range defaultCodeOwnerPaths {
 		file, resp, err := l.client.RepositoryFiles.GetFile(project.ID, path, &gitlab.GetFileOptions{
-			Ref: gitlab.Ptr(ref),
+			Ref: new(ref),
 		}, gitlab.WithContext(ctx))
 		if err != nil {
 			if resp != nil && resp.StatusCode == 404 {
 				continue
-			}
-			if isPermissionError(err) {
-				return "", nil
 			}
 			return "", err
 		}

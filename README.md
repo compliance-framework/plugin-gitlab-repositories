@@ -15,7 +15,7 @@ To authenticate this plugin, you must provide a token which has at minimum the f
 - `read_api` (recommended) or `api` - Required to read groups, projects, merge requests, pipelines, releases, and other repository metadata.
 - `read_user` alone is not sufficient for this plugin. It only covers user/profile endpoints and does not grant access to group or project APIs.
 
-The token identity must also be able to view the configured group. For private groups, this means the backing user or service account must be a member of that group with enough visibility to read the resources the plugin queries.
+The token identity must also be able to view the configured group. For private groups, this means the backing user or service account must be a member of that group with enough visibility to read the resources the plugin queries. GitLab shows some of them, such as push rules and approval rules, only to those with a higher role in the project, such as Maintainer.
 
 ## Configuration
 
@@ -33,17 +33,27 @@ plugins:
 
 If `group` is configured as a short name instead of a numeric ID or full path, GitLab can return `404 Not Found` for group-scoped endpoints. The plugin now validates the configured group up front and fails with a specific error in that case.
 
-If group-member enumeration is inaccessible after group resolution succeeds, the plugin logs a warning and continues evaluating repositories without `group_members` data.
+## Data that cannot be read
 
-## Integration testing
+When GitLab refuses a call, for example because the token may not read push rules, the plugin leaves that data out and goes on.
+Every repository is still evaluated with what could be read, and the evidence is sent. The run then ends with an error that names
+each project and what is missing, so the agent reports it.
 
-This plugin contains unit tests as well as integration tests.
+The policies see it too: `input.unreadable` lists the fields of the input that could not be read, such as `push_rules` or
+`merge_requests`. A policy that needs one of them should skip, because "there are no push rules" is another thing than "the push
+rules could not be read":
 
-The integration tests need a GitLab token to call the GitLab API.
-
-```shell
-GITLAB_TOKEN="<TOKEN>" go test ./... -v --tags integration
+```rego
+skip_reason := "The push rules could not be read" if "push_rules" in input.unreadable
 ```
+
+These are not errors, and the field is then `null` or empty: a feature that is turned off in the project, and push rules and
+approvals on an instance without GitLab Premium.
+
+## Emulator and tests
+
+`emulator/` answers the part of the GitLab API that the plugin reads, from made-up data. `make integration-test` runs
+the plugin against it, without an account or a real token. See [emulator/README.md](emulator/README.md).
 
 ## Policies
 

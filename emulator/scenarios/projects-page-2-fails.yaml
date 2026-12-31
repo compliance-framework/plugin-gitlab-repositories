@@ -1,0 +1,11 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: projects-page-2-fails, description: "The second page of the projects cannot be read" }
+extends: baseline
+state:
+  project:
+    - parent: example-group
+      repeat: 105
+      object: { id: { $id: "quiet-{{n}}" }, name: "Quiet {{n}}", path: "quiet-{{n}}", path_with_namespace: "example-group/quiet-{{n}}", name_with_namespace: "example-group / Quiet {{n}}", archived: false, web_url: "https://gitlab.com/example-group/quiet-{{n}}", repository_access_level: disabled, merge_requests_access_level: disabled, builds_access_level: disabled, releases_access_level: disabled, environments_access_level: disabled }
+faults:
+  - { kind: status, op: getApiV4GroupsIdProjects, status: 404, where: { page: 2 } }

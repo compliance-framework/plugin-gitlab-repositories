@@ -1,0 +1,33 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: many, description: "Every list has more than one page" }
+extends: baseline
+state:
+  member:
+    - parent: example-group
+      repeat: 105
+      object: { id: { $id: "more-member-{{n}}" }, username: "more-{{n}}", name: "More {{n}}", state: active, avatar_url: "https://gitlab.com/uploads/dev.png", web_url: "https://gitlab.com/more-{{n}}", created_at: "2025-02-10T09:00:00Z", expires_at: "2027-01-01" }
+  project:
+    - parent: example-group
+      repeat: 105
+      object: { id: { $id: "quiet-{{n}}" }, name: "Quiet {{n}}", path: "quiet-{{n}}", path_with_namespace: "example-group/quiet-{{n}}", name_with_namespace: "example-group / Quiet {{n}}", archived: false, web_url: "https://gitlab.com/example-group/quiet-{{n}}", repository_access_level: disabled, merge_requests_access_level: disabled, builds_access_level: disabled, releases_access_level: disabled, environments_access_level: disabled }
+  protected_branch:
+    - parent: example-group/app
+      repeat: 105
+      object: { id: { $id: "more-branch-{{n}}" }, name: "more-{{n}}", allow_force_push: false, code_owner_approval_required: false, push_access_levels: [], merge_access_levels: [], unprotect_access_levels: [] }
+  approval_rule:
+    - parent: example-group/app
+      repeat: 105
+      object: { id: { $id: "more-rule-{{n}}" }, name: "more-{{n}}", rule_type: regular, eligible_approvers: [], approvals_required: 1, users: [], groups: [], applies_to_all_protected_branches: true, contains_hidden_groups: false }
+  pipeline:
+    - parent: example-group/app
+      repeat: 105
+      object: { id: { $id: "more-pipeline-{{n}}" }, iid: { $id: "more-run-{{n}}" }, project_id: 201, sha: "more-{{n}}", ref: main, status: failed, source: push, created_at: { $ago: 481h }, updated_at: { $ago: 480h }, web_url: "https://gitlab.com/example-group/app/-/pipelines" }
+  merge_request:
+    - parent: example-group/app
+      repeat: 105
+      object: { id: { $id: "more-mr-{{n}}" }, iid: { $id: "more-mr-iid-{{n}}" }, project_id: 201, title: "More {{n}}", description: "", state: opened, created_at: "2026-01-08T09:00:00.000Z", updated_at: "2026-01-08T10:00:00.000Z", target_branch: main, source_branch: "more-{{n}}", draft: false, labels: [], sha: "more-{{n}}", web_url: "https://gitlab.com/example-group/app/-/merge_requests" }
+  environment:
+    - parent: example-group/app
+      repeat: 105
+      object: { id: { $id: "more-environment-{{n}}" }, name: "more-{{n}}", slug: "more-{{n}}", state: available, tier: development, created_at: "2025-04-01T09:00:00.000Z", updated_at: "2025-04-01T09:00:00.000Z" }

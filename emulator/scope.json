@@ -1,0 +1,177 @@
+{
+  "apiVersion": "harness.ccf.dev/v1alpha1",
+  "kind": "EmulatorScope",
+  "plugin": "plugin-gitlab-repositories",
+  "manifest": {
+    "commit": "6e3c7ca0f887884b7a1f9d53043662835175bd64",
+    "sha256": "a4ccc18a5faadc164d18e49592e642e7aaf53d6fe94509ff95d1d93907e9fead"
+  },
+  "operations": [
+    {
+      "id": "getApiV4GroupsId",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/groups/",
+      "pagination": "none",
+      "errors": [
+        401,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4GroupsIdProjects",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/groups/",
+      "pagination": "link-header",
+      "errors": [
+        401,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4GroupsIdMembersAll",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/group_members/",
+      "pagination": "link-header",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdProtectedBranches",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/protected_branches/",
+      "pagination": "link-header",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdApprovals",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/merge_request_approvals/",
+      "pagination": "none",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdApprovalRules",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/merge_request_approvals/",
+      "pagination": "link-header",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdPipelines",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/pipelines/",
+      "pagination": "link-header",
+      "stopsEarly": "the latest one alone is read too",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdMergeRequests",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/merge_requests/",
+      "pagination": "link-header",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdMergeRequestsMergeRequestIidApprovalState",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/merge_request_approvals/",
+      "pagination": "none",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdReleases",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/releases/",
+      "pagination": "link-header",
+      "stopsEarly": "only the latest one",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdRepositoryFilesFilePath",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/repository_files/",
+      "pagination": "none",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdEnvironments",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/environments/",
+      "pagination": "link-header",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "getApiV4ProjectsIdPushRule",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://docs.gitlab.com/api/project_push_rules/",
+      "pagination": "none",
+      "errors": [
+        401,
+        403,
+        404
+      ]
+    }
+  ],
+  "requests": {},
+  "auth": [
+    "api-key",
+    "bearer",
+    "oauth2-client-credentials"
+  ],
+  "faults": [
+    "rate-limit",
+    "server-error"
+  ]
+}
